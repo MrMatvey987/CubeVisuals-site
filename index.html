@@ -217,7 +217,7 @@
       gap: 14px;
       border-radius: 999px;
       pointer-events: auto;
-      background: linear-gradient(145deg, rgba(24,29,25,.90), rgba(10,13,11,.86));
+      background: linear-gradient(145deg, rgba(16,20,17,.94), rgba(7,10,8,.92));
       border: 1px solid rgba(226,241,220,.13);
       box-shadow:
         0 16px 54px rgba(0,0,0,.46),
@@ -231,20 +231,23 @@
       display: inline-flex;
       align-items: center;
       flex: 0 0 auto;
-      min-width: 44px;
+      min-width: 43px;
     }
 
     .brand img {
       width: 43px;
       height: 43px;
-      object-fit: contain;
+      object-fit: cover;
+      border-radius: 13px;
+      border: 1px solid rgba(255,255,255,.14);
+      box-shadow: 0 4px 14px rgba(0,0,0,.35);
     }
 
     .brand-fallback {
       display: none;
       width: 42px;
       height: 42px;
-      border-radius: 14px;
+      border-radius: 13px;
       place-items: center;
       font-weight: 900;
       color: #14180f;
@@ -256,6 +259,11 @@
       align-items: center;
       justify-content: center;
       gap: 3px;
+      background: transparent !important;
+      border: 0 !important;
+      box-shadow: none !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
     }
 
     .nav-links a {
@@ -265,7 +273,8 @@
       font-size: 13px;
       font-weight: 650;
       white-space: nowrap;
-      transition: color .22s ease, background .22s ease;
+      background: transparent;
+      transition: color .22s ease, background .22s ease, transform .25s var(--ease);
     }
 
     .nav-links a:hover,
@@ -1054,7 +1063,9 @@
     .footer-brand img {
       width: 34px;
       height: 34px;
-      object-fit: contain;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,.12);
     }
 
     .footer-brand strong { font-size: 13px; }
@@ -1393,8 +1404,7 @@
 
     .glass,
     .glass-soft,
-    .nav-shell,
-    .nav-links {
+    .nav-shell {
       background-color: rgba(7, 10, 8, .76);
     }
 
@@ -1422,11 +1432,7 @@
     }
 
     .nav-shell {
-      background: linear-gradient(145deg, rgba(12,16,13,.96), rgba(4,7,5,.94));
-    }
-
-    .nav-links {
-      background-color: rgba(5,8,6,.94);
+      background: linear-gradient(145deg, rgba(16,20,17,.96), rgba(7,10,8,.95));
     }
 
     .requirements-card.recommended {
@@ -1677,6 +1683,7 @@
       .brand img {
         width: 39px;
         height: 39px;
+        border-radius: 12px;
       }
 
       .nav-actions .button { display: none !important; }
@@ -1691,11 +1698,11 @@
         gap: 4px;
         padding: 10px;
         border-radius: 25px;
-        background: rgba(14,18,15,.94);
-        border: 1px solid rgba(255,255,255,.13);
-        box-shadow: 0 20px 60px rgba(0,0,0,.38);
-        -webkit-backdrop-filter: blur(16px);
-        backdrop-filter: blur(16px);
+        background: rgba(14,18,15,.96) !important;
+        border: 1px solid rgba(255,255,255,.13) !important;
+        box-shadow: 0 20px 60px rgba(0,0,0,.38) !important;
+        -webkit-backdrop-filter: blur(16px) !important;
+        backdrop-filter: blur(16px) !important;
         opacity: 0;
         visibility: hidden;
         transform: translateY(-8px);
