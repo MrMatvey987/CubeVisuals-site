@@ -1937,10 +1937,56 @@
         transform: none !important;
       }
     }
+
+    /* MINIMAL INITIAL LOADER */
+    #siteLoader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      background: #090b0a;
+      opacity: 1;
+      visibility: visible;
+      transition: opacity .18s ease, visibility .18s ease;
+    }
+    #siteLoader.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    #siteLoader img {
+      width: 76px;
+      height: 76px;
+      object-fit: contain;
+    }
+    #siteLoader .loader-spinner {
+      width: 23px;
+      height: 23px;
+      border: 2px solid rgba(255,255,255,.18);
+      border-top-color: #b7ee62;
+      border-radius: 50%;
+      animation: site-loader-spin .7s linear infinite;
+    }
+    @keyframes site-loader-spin {
+      to { transform: rotate(360deg); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #siteLoader .loader-spinner { animation-duration: 1.8s; }
+    }
+
   </style>
 </head>
 
 <body>
+  <div id="siteLoader" role="status" aria-label="Загрузка CubeVisuals">
+    <img src="assets/images/logo.png" alt="CubeVisuals" fetchpriority="high">
+    <span class="loader-spinner" aria-hidden="true"></span>
+  </div>
+
   <header class="site-header">
     <nav class="nav-shell" data-i18n-aria="navAria" aria-label="Главная навигация">
       <a class="brand" href="#home" data-i18n-aria="brandAria" aria-label="CubeVisuals — на главную">
@@ -1977,6 +2023,43 @@
 
   <div class="home-page" id="homePage">
   <main>
+    <section class="section" id="client">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow" data-i18n="client.eyebrow">Minecraft-клиент</span>
+          <h2><span data-i18n="client.titleStart">Твой стиль.</span> <span class="gradient-text" data-i18n="client.titleAccent">Твои правила.</span></h2>
+          <p class="section-description" data-i18n="client.desc">
+            CubeVisuals объединяет удобные инструменты и собственный визуальный стиль,
+            чтобы привычная игра ощущалась по-новому.
+          </p>
+        </div>
+
+        <div class="split-layout">
+          <div class="split-copy reveal">
+            <h3 data-i18n="client.cardTitle">Интерфейс, который приятно открывать</h3>
+            <p data-i18n="client.cardDesc">
+              Аккуратные панели, понятные настройки и единый дизайн.
+              Ничего лишнего — только то, чем действительно удобно пользоваться во время игры.
+            </p>
+
+            <ul class="check-list">
+              <li data-i18n="client.bullet1">Собственное меню с разделами и настройками</li>
+              <li data-i18n="client.bullet2">Настраиваемый внешний вид и цветовые акценты</li>
+              <li data-i18n="client.bullet3">Поддержка выбранных версий Minecraft и Fabric</li>
+            </ul>
+          </div>
+
+          <div class="showcase-frame glass reveal reveal-delay-1">
+            <img src="assets/images/client-main.png" data-i18n-alt="alt.clientMain" alt="Интерфейс Minecraft-клиента CubeVisuals" loading="lazy" decoding="async">
+            <div class="showcase-caption">
+              <strong data-i18n="client.captionTitle">Интерфейс CubeVisuals</strong>
+              <span data-i18n="client.captionSub">Внешний вид клиента</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="hero" id="home">
       <div class="container hero-grid">
         <div class="hero-copy reveal is-visible">
@@ -2025,43 +2108,6 @@
           <div class="visual-overlay"></div>
           <div class="floating-tag top glass-soft"><span class="tag-dot"></span> <span data-i18n="hero.tagTop">Единая экосистема</span></div>
           <div class="floating-tag bottom glass-soft"><span aria-hidden="true">✦</span> <span data-i18n="hero.tagBottom">Клиент + лаунчер</span></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="client">
-      <div class="container">
-        <div class="section-heading reveal">
-          <span class="eyebrow" data-i18n="client.eyebrow">Minecraft-клиент</span>
-          <h2><span data-i18n="client.titleStart">Твой стиль.</span> <span class="gradient-text" data-i18n="client.titleAccent">Твои правила.</span></h2>
-          <p class="section-description" data-i18n="client.desc">
-            CubeVisuals объединяет удобные инструменты и собственный визуальный стиль,
-            чтобы привычная игра ощущалась по-новому.
-          </p>
-        </div>
-
-        <div class="split-layout">
-          <div class="split-copy reveal">
-            <h3 data-i18n="client.cardTitle">Интерфейс, который приятно открывать</h3>
-            <p data-i18n="client.cardDesc">
-              Аккуратные панели, понятные настройки и единый дизайн.
-              Ничего лишнего — только то, чем действительно удобно пользоваться во время игры.
-            </p>
-
-            <ul class="check-list">
-              <li data-i18n="client.bullet1">Собственное меню с разделами и настройками</li>
-              <li data-i18n="client.bullet2">Настраиваемый внешний вид и цветовые акценты</li>
-              <li data-i18n="client.bullet3">Поддержка выбранных версий Minecraft и Fabric</li>
-            </ul>
-          </div>
-
-          <div class="showcase-frame glass reveal reveal-delay-1">
-            <img src="assets/images/client-main.png" data-i18n-alt="alt.clientMain" alt="Интерфейс Minecraft-клиента CubeVisuals" loading="lazy" decoding="async">
-            <div class="showcase-caption">
-              <strong data-i18n="client.captionTitle">Интерфейс CubeVisuals</strong>
-              <span data-i18n="client.captionSub">Внешний вид клиента</span>
-            </div>
-          </div>
         </div>
       </div>
     </section>
@@ -3034,6 +3080,26 @@
 
       // APPLY INITIAL LANGUAGE
       applyLanguage(currentLang);
+    })();
+  </script>
+
+  <script>
+    (() => {
+      const loader = document.getElementById('siteLoader');
+      if (!loader) return;
+      let hidden = false;
+      const hideLoader = () => {
+        if (hidden) return;
+        hidden = true;
+        loader.classList.add('is-hidden');
+        window.setTimeout(() => loader.remove(), 240);
+      };
+      if (document.readyState === 'complete') {
+        window.setTimeout(hideLoader, 100);
+      } else {
+        window.addEventListener('load', () => window.setTimeout(hideLoader, 100), { once: true });
+        window.setTimeout(hideLoader, 2500);
+      }
     })();
   </script>
 </body>
