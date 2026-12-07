@@ -1959,9 +1959,12 @@
       pointer-events: none;
     }
     #siteLoader img {
+      display: block;
       width: 76px;
       height: 76px;
-      object-fit: contain;
+      object-fit: cover;
+      border-radius: 18px;
+      overflow: hidden;
     }
     #siteLoader .loader-spinner {
       width: 23px;
@@ -2057,6 +2060,15 @@
               <path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
             <span data-i18n="hero.note">Для Windows 10 и Windows 11 · Minecraft Java Edition</span>
+          </div>
+          <div class="version-row">
+            <span class="version-label" data-i18n="hero.versionsLabel">Поддерживаемые версии</span>
+            <span class="version-chip">1.16.5</span>
+            <span class="version-chip">1.21.1</span>
+            <span class="version-chip">1.21.4</span>
+            <span class="version-chip">1.21.8</span>
+            <span class="version-chip">1.21.11</span>
+            <span class="version-chip">26.2</span>
           </div>
         </div>
 
