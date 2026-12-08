@@ -1982,13 +1982,12 @@
     }
 
 
-.floating-dock{position:fixed;z-index:500;left:50%;bottom:22px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:9px 12px;max-width:calc(100vw - 24px);border:1px solid rgba(226,241,220,.16);border-radius:24px;background:rgba(10,14,11,.84);color:#f3f6f0;box-shadow:0 16px 54px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.12);backdrop-filter:blur(26px) saturate(165%);animation:dock-enter .65s cubic-bezier(.22,.75,.22,1) both}
-@keyframes dock-enter{from{opacity:0;transform:translate(-50%,18px) scale(.97)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
-.dock-logo{width:36px;height:36px;border-radius:11px;object-fit:cover}.dock-links,.dock-controls{display:flex;align-items:center;gap:3px}.dock-links a{color:inherit;padding:9px 11px;border-radius:14px;font-size:12px;font-weight:700;white-space:nowrap}.dock-links a:hover{background:rgba(255,255,255,.12)}.dock-divider{width:1px;height:27px;background:rgba(255,255,255,.16)}.dock-control{min-width:35px;height:35px;padding:0 9px;border:1px solid rgba(255,255,255,.14);border-radius:12px;background:rgba(255,255,255,.07);color:inherit;font-size:12px;font-weight:800;cursor:pointer}.dock-control[aria-pressed=true]{color:#b7ee62;border-color:rgba(183,238,98,.4);background:rgba(183,238,98,.12)}
-.cookie-notice{position:fixed;z-index:490;right:22px;bottom:94px;width:min(390px,calc(100vw - 28px));padding:20px;border:1px solid var(--line);border-radius:22px;background:rgba(14,18,15,.96);color:#f3f6f0;box-shadow:0 18px 55px rgba(0,0,0,.42);backdrop-filter:blur(24px)}.cookie-notice[hidden]{display:none}.cookie-notice h3{margin:0 0 7px;font-size:17px}.cookie-notice p{margin:0;color:#aeb8ad;font-size:13px;line-height:1.5}.cookie-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:15px}.cookie-actions button{flex:1 1 auto;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.07);color:inherit;font-size:12px;font-weight:750;cursor:pointer}.cookie-actions .cookie-accept{background:linear-gradient(110deg,var(--lime),var(--orange));color:#15190f;border:0}.cookie-settings{margin-top:10px;display:flex;align-items:center;gap:8px;font-size:12px;color:#c5cec2}.cookie-settings input{accent-color:var(--lime)}
-body.light-theme{color-scheme:light;--bg:#f4f6f1;--bg-soft:#e9eee7;--panel:rgba(255,255,255,.72);--panel-strong:rgba(255,255,255,.92);--text:#182019;--muted:#58645a;--muted-2:#748075;--line:rgba(24,40,26,.14);background:radial-gradient(ellipse at 12% 9%,rgba(255,160,100,.13),transparent 31rem),radial-gradient(ellipse at 88% 24%,rgba(158,220,77,.16),transparent 33rem),#f4f6f1}
-body.light-theme::before{opacity:.07}body.light-theme .site-header .nav-shell{background:rgba(255,255,255,.9);border-color:rgba(30,50,30,.14);box-shadow:0 12px 40px rgba(30,50,30,.12)}body.light-theme .nav-links a{color:#344236}body.light-theme .nav-links a:hover{color:#101810;background:rgba(30,50,30,.08)}body.light-theme .lang-switch{background:rgba(30,50,30,.06);border-color:rgba(30,50,30,.12)}body.light-theme .lang-btn{color:#536054}body.light-theme .menu-toggle span,body.light-theme .menu-toggle::before,body.light-theme .menu-toggle::after{background:#263328}body.light-theme .glass,body.light-theme .glass-soft{background:rgba(255,255,255,.8);border-color:rgba(30,50,30,.12);box-shadow:0 18px 48px rgba(40,55,40,.09)}body.light-theme .button-secondary{color:#253127}body.light-theme .floating-dock{background:rgba(255,255,255,.92);color:#1d2a20;border-color:rgba(30,50,30,.15);box-shadow:0 16px 50px rgba(40,55,40,.18)}body.light-theme .dock-control{color:#253127;background:rgba(30,50,30,.06);border-color:rgba(30,50,30,.14)}body.light-theme .cookie-notice{background:rgba(255,255,255,.97);color:#1d2a20;border-color:rgba(30,50,30,.14)}body.light-theme .cookie-notice p,body.light-theme .cookie-settings{color:#59665a}body.light-theme .cookie-actions button{color:#263328;background:rgba(30,50,30,.06);border-color:rgba(30,50,30,.14)}
-@media(max-width:760px){.floating-dock{bottom:10px;gap:5px;padding:7px 8px;border-radius:19px;width:max-content;max-width:calc(100vw - 16px)}.dock-logo{width:29px;height:29px;border-radius:9px}.dock-links{gap:0}.dock-links a{padding:8px 7px;font-size:10px}.dock-links a:nth-child(4),.dock-links a:nth-child(5){display:none}.dock-divider{height:23px}.dock-control{min-width:30px;height:31px;padding:0 6px;font-size:10px}.cookie-notice{right:10px;bottom:76px;width:calc(100vw - 20px);padding:16px}body{padding-bottom:70px}}@media(prefers-reduced-motion:reduce){.floating-dock{animation:none}}
+.theme-toggle{display:grid;place-items:center;width:38px;height:38px;border:1px solid rgba(255,255,255,.14);border-radius:50%;background:rgba(255,255,255,.07);color:inherit;font-size:19px;cursor:pointer;transition:background .2s,transform .2s}.theme-toggle:hover{background:rgba(255,255,255,.14);transform:rotate(12deg)}
+.cookie-notice{position:fixed;z-index:490;left:50%;bottom:20px;transform:translateX(-50%);display:flex;align-items:center;gap:22px;width:min(760px,calc(100vw - 32px));padding:15px 18px;border:1px solid rgba(226,241,220,.17);border-radius:22px;background:rgba(10,14,11,.9);color:#f3f6f0;box-shadow:0 16px 54px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.1);backdrop-filter:blur(26px) saturate(165%);animation:cookie-enter .5s ease both}
+.cookie-notice[hidden]{display:none}@keyframes cookie-enter{from{opacity:0;transform:translate(-50%,14px)}to{opacity:1;transform:translate(-50%,0)}}
+.cookie-copy{min-width:0;flex:1}.cookie-notice h3{margin:0 0 4px;font-size:14px;font-weight:800}.cookie-notice p{margin:0;color:#aeb8ad;font-size:12px;line-height:1.45}.cookie-actions{display:flex;gap:8px;flex:none}.cookie-actions button{padding:10px 14px;border:1px solid rgba(255,255,255,.15);border-radius:12px;background:rgba(255,255,255,.07);color:inherit;font-size:12px;font-weight:750;white-space:nowrap;cursor:pointer}.cookie-actions .cookie-accept{background:linear-gradient(110deg,var(--lime),var(--orange));color:#15190f;border:0}
+body.light-theme .site-header .nav-shell{background:rgba(255,255,255,.9);border-color:rgba(30,50,30,.14);box-shadow:0 12px 40px rgba(30,50,30,.12)}body.light-theme .nav-links a{color:#344236}body.light-theme .nav-links a:hover{color:#101810;background:rgba(30,50,30,.08)}body.light-theme .lang-switch{background:rgba(30,50,30,.06);border-color:rgba(30,50,30,.12)}body.light-theme .lang-btn{color:#536054}body.light-theme .menu-toggle span,body.light-theme .menu-toggle::before,body.light-theme .menu-toggle::after{background:#263328}body.light-theme .glass,body.light-theme .glass-soft{background:rgba(255,255,255,.8);border-color:rgba(30,50,30,.12);box-shadow:0 18px 48px rgba(40,55,40,.09)}body.light-theme .button-secondary{color:#253127}body.light-theme .theme-toggle{color:#253127;background:rgba(30,50,30,.06);border-color:rgba(30,50,30,.14)}body.light-theme .cookie-notice{background:rgba(255,255,255,.94);color:#1d2a20;border-color:rgba(30,50,30,.14);box-shadow:0 16px 50px rgba(40,55,40,.18)}body.light-theme .cookie-notice p{color:#59665a}body.light-theme .cookie-actions button{color:#263328;background:rgba(30,50,30,.06);border-color:rgba(30,50,30,.14)}body.light-theme .cookie-actions .cookie-accept{background:linear-gradient(110deg,var(--lime),var(--orange));color:#15190f}
+@media(max-width:760px){.theme-toggle{width:34px;height:34px}.cookie-notice{bottom:12px;align-items:stretch;flex-direction:column;gap:11px;width:calc(100vw - 24px);padding:14px 15px;border-radius:18px}.cookie-actions{width:100%}.cookie-actions button{flex:1;padding:10px 8px;font-size:11px}}@media(prefers-reduced-motion:reduce){.cookie-notice{animation:none}}
 
   </style>
 </head>
@@ -1998,9 +1997,16 @@ body.light-theme::before{opacity:.07}body.light-theme .site-header .nav-shell{ba
     <img src="assets/images/logo.png" alt="CubeVisuals" fetchpriority="high">
     <span class="loader-spinner" aria-hidden="true"></span>
   </div>
-
-  <nav class="floating-dock" aria-label="Быстрая навигация"><a href="#home" aria-label="CubeVisuals — главная"><img class="dock-logo" src="assets/images/logo.png" alt="CubeVisuals"></a><div class="dock-links"><a href="#home" data-i18n="nav.home">Главная</a><a href="#client" data-i18n="nav.client">Клиент</a><a href="#features" data-i18n="nav.features">Возможности</a><a href="#launcher" data-i18n="nav.launcher">Лаунчер</a><a href="#faq" data-i18n="nav.faq">Вопросы</a></div><span class="dock-divider"></span><div class="dock-controls"><button class="dock-control lang-btn" type="button" data-lang="ru" aria-pressed="true">RU</button><button class="dock-control lang-btn" type="button" data-lang="en" aria-pressed="false">EN</button><button class="dock-control" id="themeToggle" type="button" aria-label="Переключить тему">☼</button></div></nav>
-<section class="cookie-notice" id="cookieNotice" aria-label="Cookie settings" hidden><h3 data-i18n="cookies.title">Настройки cookies</h3><p data-i18n="cookies.desc">Мы используем необходимые cookies для работы сайта. Аналитические cookies включаются только с твоего согласия.</p><label class="cookie-settings"><input id="analyticsCookies" type="checkbox"><span data-i18n="cookies.analytics">Разрешить аналитические cookies</span></label><div class="cookie-actions"><button class="cookie-accept" id="acceptAllCookies" data-i18n="cookies.accept">Принять все</button><button id="necessaryCookies" data-i18n="cookies.necessary">Только необходимые</button><button id="saveCookieChoice" data-i18n="cookies.save">Сохранить выбор</button></div></section>
+<section class="cookie-notice" id="cookieNotice" aria-label="Cookie preferences" hidden>
+    <div class="cookie-copy">
+      <h3 data-i18n="cookies.title">Cookies</h3>
+      <p data-i18n="cookies.desc">Мы используем необходимые Cookies для работы сайта. Вы можете принять их или оставить только необходимые.</p>
+    </div>
+    <div class="cookie-actions">
+      <button class="cookie-accept" id="acceptAllCookies" data-i18n="cookies.accept">Принять</button>
+      <button id="necessaryCookies" data-i18n="cookies.necessary">Только необходимые</button>
+    </div>
+  </section>
   <header class="site-header">
     <nav class="nav-shell" data-i18n-aria="navAria" aria-label="Главная навигация">
       <a class="brand" href="#home" data-i18n-aria="brandAria" aria-label="CubeVisuals — на главную">
@@ -2018,6 +2024,7 @@ body.light-theme::before{opacity:.07}body.light-theme .site-header .nav-shell{ba
       </div>
 
       <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Переключить тему" title="Переключить тему">☼</button>
         <div class="lang-switch" role="group" data-i18n-aria="langAria" aria-label="Выбор языка">
           <button class="lang-btn" type="button" data-lang="ru" aria-pressed="true">RU</button>
           <button class="lang-btn" type="button" data-lang="en" aria-pressed="false">EN</button>
@@ -2530,10 +2537,9 @@ body.light-theme::before{opacity:.07}body.light-theme .site-header .nav-shell{ba
           brandAria: 'CubeVisuals — на главную',
           langAria: 'Выбор языка',
           menuAria: 'Открыть меню',
-          'cookies.title': 'Настройки cookies',
-          'cookies.desc': 'Мы используем необходимые cookies для работы сайта. Аналитические cookies включаются только с твоего согласия.',
-          'cookies.analytics': 'Разрешить аналитические cookies',
-          'cookies.accept': 'Принять все',
+          'cookies.title': 'Cookies',
+          'cookies.desc': 'Мы используем необходимые Cookies для работы сайта. Вы можете принять их или оставить только необходимые.',
+          'cookies.accept': 'Принять',
           'cookies.necessary': 'Только необходимые',
           'cookies.save': 'Сохранить выбор',
           comparisonAria: 'Сравнить изображения до и после',
@@ -2689,10 +2695,9 @@ body.light-theme::before{opacity:.07}body.light-theme .site-header .nav-shell{ba
           brandAria: 'CubeVisuals — back to home',
           langAria: 'Language selector',
           menuAria: 'Toggle menu',
-          'cookies.title': 'Cookie preferences',
-          'cookies.desc': 'We use essential cookies to run this website. Analytics cookies are enabled only with your consent.',
-          'cookies.analytics': 'Allow analytics cookies',
-          'cookies.accept': 'Accept all',
+          'cookies.title': 'Cookies',
+          'cookies.desc': 'We use essential Cookies to run this website. You can accept them or keep essential cookies only.',
+          'cookies.accept': 'Accept',
           'cookies.necessary': 'Essential only',
           'cookies.save': 'Save choices',
           comparisonAria: 'Compare before and after images',
@@ -2936,10 +2941,9 @@ body.light-theme::before{opacity:.07}body.light-theme .site-header .nav-shell{ba
       const cookieNotice = $('#cookieNotice');
       let cookieChoice = null; try { cookieChoice = localStorage.getItem('cubevisuals_cookie_consent'); } catch (_) {}
       if (!cookieChoice && cookieNotice) cookieNotice.hidden = false;
-      const saveCookies = analytics => { try { localStorage.setItem('cubevisuals_cookie_consent', analytics ? 'all' : 'essential'); } catch (_) {} if (cookieNotice) cookieNotice.hidden = true; };
-      $('#acceptAllCookies')?.addEventListener('click', () => saveCookies(true));
-      $('#necessaryCookies')?.addEventListener('click', () => saveCookies(false));
-      $('#saveCookieChoice')?.addEventListener('click', () => saveCookies(Boolean($('#analyticsCookies')?.checked)));
+      const saveCookies = choice => { try { localStorage.setItem('cubevisuals_cookie_consent', choice); } catch (_) {} if (cookieNotice) cookieNotice.hidden = true; };
+      $('#acceptAllCookies')?.addEventListener('click', () => saveCookies('accepted'));
+      $('#necessaryCookies')?.addEventListener('click', () => saveCookies('essential'));
 
       // MOBILE NAVIGATION
 
