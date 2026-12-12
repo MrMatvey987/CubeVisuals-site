@@ -93,11 +93,8 @@
     }
 
     .eyebrow::before {
-      content: "";
-      width: 22px;
-      height: 1px;
-      background: currentColor;
-      opacity: .8;
+      display: none;
+      content: none;
     }
 
     h1, h2, h3, p { margin-top: 0; }
@@ -1995,8 +1992,8 @@ body.light-theme{color-scheme:light;--bg:#f5f7f2;--bg-soft:#edf1e9;--panel:rgba(
 body.light-theme::before{opacity:.1;background-image:radial-gradient(rgba(40,58,40,.2) .55px,transparent .7px)}
 body.light-theme h1,body.light-theme h2,body.light-theme h3,body.light-theme h4,body.light-theme strong{color:#172019}
 body.light-theme p,body.light-theme li,body.light-theme label,body.light-theme .lead,body.light-theme .section-description{color:#526052}
-.eyebrow::before{width:42px;height:2px;border-radius:4px}
-body.light-theme .eyebrow{color:#557b22}body.light-theme .eyebrow::before{background:#83a94c}
+.eyebrow::before{display:none;content:none}
+body.light-theme .eyebrow{color:#557b22}body.light-theme .eyebrow::before{display:none;content:none}
 body.light-theme .gradient-text{color:#24331f;background:linear-gradient(100deg,#29421f,#668f2c 52%,#bd6c36);background-clip:text;-webkit-background-clip:text}
 body.light-theme .glass,body.light-theme .glass-soft,body.light-theme .feature-card,body.light-theme .trust-item,body.light-theme .launcher-card,body.light-theme .requirements-card,body.light-theme .faq-item,body.light-theme .comparison-shell,body.light-theme .cta-panel,body.light-theme .showcase-frame{background:linear-gradient(145deg,#fff,#f7faf4);border:1px solid rgba(36,55,34,.13);box-shadow:0 16px 42px rgba(39,58,36,.09),inset 0 1px 0 #fff;color:#172019}
 body.light-theme .glass::before,body.light-theme .glass::after{opacity:.2;border-color:rgba(40,60,35,.08)}
@@ -2154,11 +2151,13 @@ body.light-theme .footer-main{color:#172019}
             <span class="version-chip">1.21.8</span>
             <span class="version-chip">1.21.11</span>
             <span class="version-chip">26.2</span>
+            <span class="version-chip">26.3</span>
+            <span class="version-chip">26.4</span>
           </div>
         </div>
 
         <div class="hero-visual glass reveal reveal-delay-2">
-          <img src="assets/images/launcher-main.png" data-i18n-alt="alt.launcherMain" alt="Главный экран лаунчера CubeVisuals" fetchpriority="high" decoding="async">
+          <img src="assets/images/launcher-main.png" data-lang-image="launcher-main.png" data-i18n-alt="alt.launcherMain" alt="Главный экран лаунчера CubeVisuals" fetchpriority="high" decoding="async">
           <div class="visual-overlay"></div>
           <div class="floating-tag top glass-soft"><span class="tag-dot"></span> <span data-i18n="hero.tagTop">Единая экосистема</span></div>
           <div class="floating-tag bottom glass-soft"><span aria-hidden="true">✦</span> <span data-i18n="hero.tagBottom">Клиент + лаунчер</span></div>
@@ -2193,7 +2192,7 @@ body.light-theme .footer-main{color:#172019}
           </div>
 
           <div class="showcase-frame glass reveal reveal-delay-1">
-            <img src="assets/images/client-main.png" data-i18n-alt="alt.clientMain" alt="Интерфейс Minecraft-клиента CubeVisuals" loading="lazy" decoding="async">
+            <img src="assets/images/client-main.png" data-lang-image="client-main.png" data-i18n-alt="alt.clientMain" alt="Интерфейс Minecraft-клиента CubeVisuals" loading="lazy" decoding="async">
             <div class="showcase-caption">
               <strong data-i18n="client.captionTitle">Интерфейс CubeVisuals</strong>
               <span data-i18n="client.captionSub">Внешний вид клиента</span>
@@ -2276,7 +2275,7 @@ body.light-theme .footer-main{color:#172019}
               <div class="mini-feature"><strong data-i18n="launcher.m4Title">Настройки</strong><span data-i18n="launcher.m4Sub">Параметры запуска</span></div>
             </div>
 
-            <img src="assets/images/launcher-settings.png" data-i18n-alt="alt.launcherSettings" alt="Настройки лаунчера CubeVisuals" loading="lazy" decoding="async">
+            <img src="assets/images/launcher-settings.png" data-lang-image="launcher-settings.png" data-i18n-alt="alt.launcherSettings" alt="Настройки лаунчера CubeVisuals" loading="lazy" decoding="async">
           </article>
 
           <article class="launcher-card glass reveal reveal-delay-1">
@@ -2293,7 +2292,7 @@ body.light-theme .footer-main{color:#172019}
               <li data-i18n="launcher.b3">Дополнительные настройки приложения</li>
             </ul>
 
-            <img src="assets/images/launcher-main.png" data-i18n-alt="alt.launcherMain" alt="Главное окно CubeVisuals Launcher" loading="lazy" decoding="async">
+            <img src="assets/images/launcher-main.png" data-lang-image="launcher-main.png" data-i18n-alt="alt.launcherMain" alt="Главное окно CubeVisuals Launcher" loading="lazy" decoding="async">
           </article>
         </div>
       </div>
@@ -2312,8 +2311,8 @@ body.light-theme .footer-main{color:#172019}
 
         <div class="comparison-shell glass reveal">
           <div class="comparison" id="comparisonView" style="--split:50%">
-            <img src="assets/images/comparison-before.png" data-i18n-alt="alt.before" alt="Minecraft до применения оформления" loading="lazy" decoding="async">
-            <img class="after-image" src="assets/images/comparison-after.png" data-i18n-alt="alt.after" alt="Minecraft после применения оформления" loading="lazy" decoding="async">
+            <img src="assets/images/comparison-before.png" data-lang-image="comparison-before.png" data-i18n-alt="alt.before" alt="Minecraft до применения оформления" loading="lazy" decoding="async">
+            <img class="after-image" src="assets/images/comparison-after.png" data-lang-image="comparison-after.png" data-i18n-alt="alt.after" alt="Minecraft после применения оформления" loading="lazy" decoding="async">
             <span class="comparison-label before" data-i18n="comparison.before">До</span>
             <span class="comparison-label after" data-i18n="comparison.after">После</span>
             <span class="comparison-handle" aria-hidden="true">↔</span>
@@ -2355,7 +2354,7 @@ body.light-theme .footer-main{color:#172019}
             </button>
             <div class="faq-answer">
               <div class="faq-answer-inner">
-                <p data-i18n="faq.a2">На сайте указаны поддерживаемые версии 1.16.5, 1.21.1, 1.21.4, 1.21.8, 1.21.11, 26.2. Перед скачиванием проверяй доступность нужной версии в актуальном выпуске лаунчера.</p>
+                <p data-i18n="faq.a2">На сайте указаны поддерживаемые версии 1.16.5, 1.21.1, 1.21.4, 1.21.8, 1.21.11, 26.2, 26.3, 26.4. Перед скачиванием проверяй доступность нужной версии в актуальном выпуске лаунчера.</p>
               </div>
             </div>
           </article>
@@ -2497,7 +2496,7 @@ body.light-theme .footer-main{color:#172019}
           </div>
 
           <div class="download-art glass reveal reveal-delay-1">
-            <img src="assets/images/launcher-main.png" data-i18n-alt="alt.launcherMain" alt="Главный экран CubeVisuals Launcher" decoding="async">
+            <img src="assets/images/launcher-main.png" data-lang-image="launcher-main.png" data-i18n-alt="alt.launcherMain" alt="Главный экран CubeVisuals Launcher" decoding="async">
             <div class="download-art-shine"></div>
             <div class="download-art-caption">
               <span class="tag-dot"></span> CubeVisuals Launcher
@@ -2683,7 +2682,7 @@ body.light-theme .footer-main{color:#172019}
           'faq.q1': 'Клиент действительно бесплатный?',
           'faq.a1': 'Да. CubeVisuals распространяется бесплатно. Для использования клиента и лаунчера не требуется покупать подписку или платный тариф.',
           'faq.q2': 'На каких версиях Minecraft работает CubeVisuals?',
-          'faq.a2': 'CubeVisuals поддерживает версии Minecraft 1.16.5, 1.21.1, 1.21.4, 1.21.8, 1.21.11 и 26.2. Перед скачиванием проверяй доступность нужной версии в актуальном выпуске лаунчера.',
+          'faq.a2': 'CubeVisuals поддерживает версии Minecraft 1.16.5, 1.21.1, 1.21.4, 1.21.8, 1.21.11, 26.2, 26.3 и 26.4. Перед скачиванием проверяй доступность нужной версии в актуальном выпуске лаунчера.',
           'faq.q3': 'Можно ли играть на серверах?',
           'faq.a3': 'Совместимость зависит от конкретного сервера, версии Minecraft и используемых модификаций. Соблюдай правила сервера и не используй функции, запрещённые его администрацией.',
           'faq.q4': 'Нужен ли Fabric?',
@@ -2847,7 +2846,7 @@ body.light-theme .footer-main{color:#172019}
           'faq.q1': 'Is the client really free?',
           'faq.a1': 'Yes. CubeVisuals is distributed for free. Using the client and launcher does not require a paid subscription or plan.',
           'faq.q2': 'Which Minecraft versions does CubeVisuals support?',
-          'faq.a2': 'CubeVisuals supports Minecraft versions 1.16.5, 1.21.1, 1.21.4, 1.21.8, 1.21.11, and 26.2. Check availability for your target version in the current launcher release before downloading.',
+          'faq.a2': 'CubeVisuals supports Minecraft versions 1.16.5, 1.21.1, 1.21.4, 1.21.8, 1.21.11, 26.2, 26.3, and 26.4. Check availability for your target version in the current launcher release before downloading.',
           'faq.q3': 'Can I play on servers?',
           'faq.a3': 'Compatibility depends on the specific server, Minecraft version, and active mods. Follow server rules and do not use features prohibited by server staff.',
           'faq.q4': 'Is Fabric required?',
@@ -2992,6 +2991,21 @@ body.light-theme .footer-main{color:#172019}
             fileSizeEl.textContent = dict['download.sizePending'];
           }
         }
+
+        // Language-specific screenshots with fallback to shared assets/images/
+        $$('[data-lang-image]').forEach(img => {
+          const file = img.getAttribute('data-lang-image');
+          if (!file) return;
+          const langSrc = `assets/images/${currentLang}/${file}`;
+          const fallbackSrc = `assets/images/${file}`;
+          if (img.getAttribute('src') === langSrc) return;
+          const testImg = new Image();
+          testImg.onload = () => { img.src = langSrc; };
+          testImg.onerror = () => {
+            if (img.getAttribute('src') !== fallbackSrc) img.src = fallbackSrc;
+          };
+          testImg.src = langSrc;
+        });
 
         try {
           localStorage.setItem('cubevisuals_lang', currentLang);
