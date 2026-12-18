@@ -2136,6 +2136,8 @@ body.light-theme .footer-main{color:#172019}
     .download-step::after, .showcase-frame::after, .requirements-card::after {
       content: ""; position: absolute; z-index: -1; inset: 0; border-radius: inherit;
       pointer-events: none; opacity: 0;
+      /* Reset the old shine sweep transform so the pointer glow stays under the cursor. */
+      transform: none;
       background: radial-gradient(420px circle at var(--pointer-x, 50%) var(--pointer-y, 50%), rgba(183,238,98,.13), transparent 58%);
       transition: opacity .45s ease;
     }
@@ -2265,6 +2267,8 @@ body.light-theme .footer-main{color:#172019}
       border-radius: inherit;
       pointer-events: none;
       opacity: 0;
+      /* The earlier shine animation translated this same pseudo-element off-center. */
+      transform: none;
       background: radial-gradient(440px circle at var(--spot-x) var(--spot-y), rgba(183,238,98,.105), transparent 48%);
       transition: opacity .35s ease;
     }
