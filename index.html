@@ -2472,7 +2472,15 @@ body.light-theme .footer-main{color:#172019}
       .download-page .reveal { transition: none; }
     }
 
-  </style>
+  
+    /* One consolidated overview section */
+    #features.combined-overview > .container + .container {
+      margin-top: clamp(34px, 5vw, 64px);
+    }
+    #features.combined-overview .section-heading {
+      margin-bottom: clamp(28px, 4vw, 44px);
+    }
+</style>
 </head>
 
 <body>
@@ -2498,12 +2506,9 @@ body.light-theme .footer-main{color:#172019}
 
       <div class="nav-links" id="navLinks">
         <a href="#home" data-i18n="nav.home">Главная</a>
-        <a href="#client" data-i18n="nav.client">Клиент</a>
-        <a href="#features" data-i18n="nav.features">Возможности</a>
-        <a href="#launcher" data-i18n="nav.launcher">Лаунчер</a>
-        <a href="#comparison" data-i18n="nav.comparison">Сравнение</a>
-        <a href="#faq" data-i18n="nav.faq">Вопросы</a>
-      </div>
+<a href="#features" data-i18n="nav.features">Возможности</a>
+
+</div>
 
       <div class="nav-actions">
         <button class="theme-toggle" id="themeToggle" type="button" aria-label="Переключить тему" title="Переключить тему">☼</button>
@@ -2546,7 +2551,7 @@ body.light-theme .footer-main{color:#172019}
                   stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </a>
-            <a class="button button-secondary" data-glass="button" href="#client">
+            <a class="button button-secondary" data-glass="button" href="#features">
               <span data-i18n="hero.exploreBtn">Изучить возможности</span> <span aria-hidden="true">↘</span>
             </a>
           </div>
@@ -2583,8 +2588,17 @@ body.light-theme .footer-main{color:#172019}
       </div>
     </section>
 
-    <section class="section" id="client">
-      <div class="container">
+    
+
+    
+
+    
+
+
+    
+
+    <section class="section combined-overview" id="features">
+<div class="container">
         <div class="section-heading reveal">
           <span class="eyebrow" data-i18n="client.eyebrow">Minecraft-клиент</span>
           <h2><span data-i18n="client.titleStart">Твой стиль.</span> <span class="gradient-text" data-i18n="client.titleAccent">Твои правила.</span></h2>
@@ -2618,10 +2632,8 @@ body.light-theme .footer-main{color:#172019}
           </div>
         </div>
       </div>
-    </section>
 
-    <section class="section" id="features">
-      <div class="container">
+<div class="container">
         <div class="section-heading reveal">
           <span class="eyebrow" data-i18n="features.eyebrow">Возможности</span>
           <h2><span data-i18n="features.titleStart">Всё важное —</span> <span class="gradient-text" data-i18n="features.titleAccent">под рукой.</span></h2>
@@ -2668,10 +2680,8 @@ body.light-theme .footer-main{color:#172019}
           </article>
         </div>
       </div>
-    </section>
 
-    <section class="section" id="launcher">
-      <div class="container">
+<div class="container">
         <div class="section-heading reveal">
           <span class="eyebrow" data-i18n="launcher.eyebrow">CubeVisuals Launcher</span>
           <h2><span data-i18n="launcher.titleStart">Запуск игры —</span> <span class="gradient-text" data-i18n="launcher.titleAccent">без лишнего.</span></h2>
@@ -2714,11 +2724,8 @@ body.light-theme .footer-main{color:#172019}
           </article>
         </div>
       </div>
-    </section>
 
-
-    <section class="section" id="comparison">
-      <div class="container">
+<div class="container">
         <div class="section-heading reveal">
           <span class="eyebrow" data-i18n="comparison.eyebrow">Визуальное сравнение</span>
           <h2><span data-i18n="comparison.titleStart">Сравни</span> <span class="gradient-text" data-i18n="comparison.titleAccent">сам.</span></h2>
@@ -2859,7 +2866,7 @@ body.light-theme .footer-main{color:#172019}
   <footer class="site-footer">
 <div class="container footer-main">
 <div class="footer-brand"><img src="assets/images/logo.png" alt="CubeVisuals"><div><strong>CubeVisuals</strong><br><span data-i18n="footer.tagline">Minecraft-клиент и лаунчер</span></div></div>
-<div class="footer-column"><h3 data-i18n="footer.navigation">Навигация</h3><a href="#home" data-i18n="nav.home">Главная</a><a href="#client" data-i18n="nav.client">Клиент</a><a href="#features" data-i18n="nav.features">Возможности</a><a href="#launcher" data-i18n="nav.launcher">Лаунчер</a><a href="#comparison" data-i18n="nav.comparison">Сравнение</a><a href="#faq" data-i18n="footer.help">Помощь</a></div>
+<div class="footer-column"><h3 data-i18n="footer.navigation">Навигация</h3><a href="#home" data-i18n="nav.home">Главная</a><a href="#features" data-i18n="nav.features">Возможности</a><a href="#faq" data-i18n="footer.help">Помощь</a></div>
 <div class="footer-column"><h3 data-i18n="footer.community">Сообщество</h3>
 <a class="footer-social" href="https://discord.gg/ACPWAnNhz4" target="_blank" rel="noopener noreferrer" aria-label="Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.7 5.3A18.2 18.2 0 0 0 15.2 4l-.6 1.2a16.7 16.7 0 0 0-5.2 0L8.8 4a18.2 18.2 0 0 0-4.5 1.3C1.5 9.5.7 13.6 1.1 17.6a18.3 18.3 0 0 0 5.5 2.8l1.2-2a11.8 11.8 0 0 1-1.9-.9l.5-.4a13 13 0 0 0 11.2 0l.5.4-1.9.9 1.2 2a18.3 18.3 0 0 0 5.5-2.8c.5-4.6-.8-8.7-3.2-12.3ZM8.7 14.8c-1.1 0-2-1-2-2.2s.9-2.2 2-2.2 2 1 2 2.2-.9 2.2-2 2.2Zm6.6 0c-1.1 0-2-1-2-2.2s.9-2.2 2-2.2 2 1 2 2.2-.9 2.2-2 2.2Z"/></svg><span>Discord</span></a>
 <a class="footer-social" href="https://t.me/McMrMatvey987" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m21.7 4.4-3.2 15.1c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L5.9 13.1 1 11.6c-1.1-.3-1.1-1.1.2-1.6L20.2 2.7c.9-.3 1.7.2 1.5 1.7Z"/></svg><span>Telegram</span></a>
