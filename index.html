@@ -1625,19 +1625,21 @@
       .feature-card::after, .launcher-card::after, .requirements-card::after, .download-step::after, .trust-item::after { display: none; }
     }
 
-    /* HEADER CLEANUP + APPLE-STYLE SPRING BUTTONS */
+    /* HEADER CLEANUP */
     .nav-shell { border: 1px solid rgba(226,241,220,.13) !important; outline: 0 !important; overflow: visible; clip-path: none !important; filter: none !important; }
     .nav-shell::before, .nav-shell::after { content: none !important; display: none !important; }
     .nav-links, .nav-links * { outline: 0; box-shadow: none; }
     .nav-links { display: flex !important; border: 0 !important; border-radius: 0 !important; background: transparent !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
-    .nav-links a { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; border: 0 !important; border-radius: 999px !important; background: transparent !important; box-shadow: none !important; outline: none !important; overflow: visible; transform: none; }
+    .nav-links a { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; border: 0 !important; border-radius: 999px !important; background: transparent !important; box-shadow: none !important; outline: none !important; overflow: visible; transform: none !important; }
     .nav-links a:hover, .nav-links a:focus-visible { background: rgba(255,255,255,.085) !important; box-shadow: none !important; outline: none !important; }
     .brand { min-width: 44px; width: 44px; height: 44px; }
     .brand-mark { display: block; width: 44px; height: 44px; flex: 0 0 44px; border: 0; border-radius: 14px; box-shadow: 0 5px 18px rgba(0,0,0,.28); }
-    .button { position: relative; isolation: isolate; overflow: hidden; touch-action: none; user-select: none; -webkit-tap-highlight-color: transparent; box-shadow: inset 0 .5px rgba(255,255,255,.55), inset 0 -.5px rgba(0,0,0,.10); will-change: translate, scale; }
-    .button::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; background: radial-gradient(circle at var(--button-x, 50%) var(--button-y, 50%), rgba(255,255,255,var(--button-light, 0)), transparent 145px); }
-    .button-primary { background: linear-gradient(105deg, #c8f477 0%, #a9e85d 48%, #f6aa69 100%); box-shadow: inset 0 .5px #f4ffd8, inset 0 -.5px #b5d77b, 0 9px 28px rgba(169,232,93,.19); }
-    .button-secondary { box-shadow: inset 0 .5px rgba(255,255,255,.30), inset 0 -.5px rgba(0,0,0,.15); }
+    /* BUTTON.HTML: real interactive controls with Apple's pointer-following spring */
+    .button { position: relative; isolation: isolate; overflow: visible !important; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-user-drag: none; -webkit-tap-highlight-color: transparent; transform: none !important; transition: box-shadow .22s ease, background .22s ease, border-color .22s ease !important; will-change: translate, scale; cursor: pointer; }
+    .button > * { -webkit-user-drag: none; user-select: none; }
+    .button-primary { background: linear-gradient(105deg, #c8f477 0%, #a9e85d 48%, #f6aa69 100%); box-shadow: inset 0 .5px #d7f0ff, inset 0 -.5px #a9c8f5, 0 9px 28px rgba(169,232,93,.19); }
+    .button-secondary { background: rgba(255,255,255,.065); box-shadow: inset 0 .5px rgba(255,255,255,.30), inset 0 -.5px rgba(0,0,0,.15); }
+    .button::after { display: none !important; }
     .button:focus-visible { outline: 2px solid var(--lime); outline-offset: 4px; }
     @media (prefers-reduced-motion: reduce) { .button { will-change: auto; } }
 
@@ -2628,47 +2630,48 @@ body.light-theme .footer-main{color:#172019}
   <script src="https://cdn.jsdelivr.net/gh/millkivey/liquid-glass@1/dist/liquid-glass.min.js"></script>
 
   <script>
-    // Apple-like pointer light and spring response for the site's pill buttons.
+    // Same spring interaction as button.html, attached to real links and buttons.
     (() => {
-      const buttons = document.querySelectorAll('.button');
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      buttons.forEach(button => {
-        let pointer = null, raf = 0, last = 0;
-        const spring = () => ({ value: 0, target: 0, velocity: 0 });
+      document.querySelectorAll('.button').forEach(button => {
+        button.setAttribute('draggable', 'false');
+        const spring = () => ({ at: 0, to: 0, speed: 0 });
         const press = spring(), x = spring(), y = spring();
-        const tick = state => { state.velocity += (state.target - state.value) * .005 - state.velocity * .06; state.value += state.velocity; };
-        const animate = now => {
-          for (; last < now; last += 4) [press, x, y].forEach(tick);
-          const width = Math.max(button.offsetWidth, 1), grow = 1 + press.value * 20 / width;
-          const long = 1 + (Math.abs(x.value) - Math.abs(y.value)) * 1.2 / width;
-          button.style.translate = `${x.value}px ${y.value}px`;
-          button.style.scale = `${grow * long} ${grow / long}`;
-          button.style.setProperty('--button-light', String(press.value * .25));
-          if (pointer || Math.abs(press.value) > .001 || Math.abs(x.value) > .01 || Math.abs(y.value) > .01 || Math.abs(press.velocity) > .001 || Math.abs(x.velocity) > .01 || Math.abs(y.velocity) > .01) raf = requestAnimationFrame(animate);
-          else { button.style.translate = ''; button.style.scale = ''; button.style.setProperty('--button-light', '0'); raf = 0; }
-        };
-        const start = event => {
+        let from = null;
+        button.onpointerdown = event => {
           if (event.pointerType === 'mouse' && event.button !== 0) return;
-          pointer = { id: event.pointerId, x: event.clientX, y: event.clientY };
-          try { button.setPointerCapture(event.pointerId); } catch (_) {}
-          press.target = 1;
-          if (!raf) { last = performance.now(); raf = requestAnimationFrame(animate); }
+          button.setPointerCapture(event.pointerId);
+          from = { x: event.clientX, y: event.clientY };
+          press.to = 1;
         };
-        const move = event => {
-          button.style.setProperty('--button-x', event.offsetX + 'px'); button.style.setProperty('--button-y', event.offsetY + 'px');
-          if (!pointer || pointer.id !== event.pointerId) return;
-          x.target = 8 * Math.tanh((event.clientX - pointer.x) / 90); y.target = 8 * Math.tanh((event.clientY - pointer.y) / 90);
-          if (!raf) { last = performance.now(); raf = requestAnimationFrame(animate); }
+        button.onpointerup = button.onpointercancel = button.onlostpointercapture = () => {
+          from = null;
+          press.to = x.to = y.to = 0;
         };
-        const end = event => {
-          if (pointer && event.pointerId !== undefined && pointer.id !== event.pointerId) return;
-          pointer = null; press.target = x.target = y.target = 0;
-          if (!raf) { last = performance.now(); raf = requestAnimationFrame(animate); }
+        function step(state) {
+          state.speed += (state.to - state.at) * 0.005 - state.speed * 0.06;
+          state.at += state.speed;
+        }
+        button.onpointermove = event => {
+          const rect = button.getBoundingClientRect();
+          button.style.setProperty('--x', (event.clientX - rect.left) + 'px');
+          button.style.setProperty('--y', (event.clientY - rect.top) + 'px');
+          if (!from) return;
+          x.to = 8 * Math.tanh((event.clientX - from.x) / 90);
+          y.to = 8 * Math.tanh((event.clientY - from.y) / 90);
         };
-        button.addEventListener('pointerdown', start); button.addEventListener('pointermove', move);
-        button.addEventListener('pointerup', end); button.addEventListener('pointercancel', end);
-        button.addEventListener('lostpointercapture', end);
-        button.addEventListener('pointerleave', () => { if (!pointer) button.style.setProperty('--button-light', '0'); });
+        let time = performance.now();
+        function frame(now) {
+          for (; time < now; time += 4) [press, x, y].forEach(step);
+          const width = Math.max(button.offsetWidth, 1);
+          const grow = 1 + press.at * 20 / width;
+          const far = Math.abs(x.at) - Math.abs(y.at);
+          const long = 1 + far * 1.2 / width;
+          button.style.translate = x.at + "px " + y.at + "px";
+          button.style.scale = (grow * long) + " " + (grow / long);
+          button.style.setProperty('--light', press.at * 0.25);
+          requestAnimationFrame(frame);
+        }
+        requestAnimationFrame(frame);
       });
     })();
   </script>
