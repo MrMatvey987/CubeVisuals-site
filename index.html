@@ -2841,6 +2841,16 @@ body.light-theme .footer-main{color:#172019}
               </div>
             </div>
           </article>
+          <article class="faq-item glass reveal reveal-delay-1" data-glass="panel">
+            <button class="faq-question" type="button" aria-expanded="false">
+              <span data-i18n="faq.q8">Можно ли создать собственную сборку модов?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-answer"><div class="faq-answer-inner">
+              <p data-i18n="faq.a8">В лаунчере предусмотрена работа с модификациями и каталогами Modrinth и CurseForge. Доступные действия зависят от версии приложения. Для стабильной сборки подбирай моды под одну версию Minecraft и совместимый загрузчик Fabric.</p>
+            </div></div>
+          </article>
+
         </div>
             </div>
     </section>
@@ -3198,6 +3208,8 @@ body.light-theme .footer-main{color:#172019}
           'faq.a6': 'Помощник задуман для взаимодействия с функциями лаунчера: например, выбора версии, установки модификаций и изменения доступных настроек. Набор действий зависит от текущей реализации.',
           'faq.q7': 'Можно ли слушать музыку через лаунчер?',
           'faq.a7': 'Да, в лаунчере предусмотрен музыкальный мини-плеер с управлением воспроизведением и громкостью.',
+          'faq.q8': 'Можно ли создать собственную сборку модов?',
+          'faq.a8': 'В лаунчере предусмотрена работа с модификациями и каталогами Modrinth и CurseForge. Доступные действия зависят от версии приложения. Для стабильной сборки подбирай моды под одну версию Minecraft и совместимый загрузчик Fabric.',
           'cta.eyebrow': 'Начни с CubeVisuals',
           'cta.titleStart': 'Готов открыть',
           'cta.titleAccent': 'новый мир?',
@@ -3395,6 +3407,8 @@ body.light-theme .footer-main{color:#172019}
           'faq.a6': 'The assistant is designed to interact with launcher capabilities such as version selection, mod installation, and changing available settings. Available actions depend on the current build.',
           'faq.q7': 'Can I listen to music through the launcher?',
           'faq.a7': 'Yes, the launcher includes a mini music player with playback and volume controls.',
+          'faq.q8': 'Can I create my own modpack?',
+          'faq.a8': 'The launcher includes mod management and access to Modrinth and CurseForge catalogs. Available actions depend on the app version. For a stable setup, choose mods made for the same Minecraft version and a compatible Fabric loader.',
           'cta.eyebrow': 'Start with CubeVisuals',
           'cta.titleStart': 'Ready to enter a',
           'cta.titleAccent': 'new world?',
@@ -3802,7 +3816,7 @@ body.light-theme .footer-main{color:#172019}
       window.addEventListener('resize', updateProgress, { passive: true });
       updateProgress();
 
-      const interactive = document.querySelectorAll('.feature-card, .launcher-card, .trust-item, .download-step, .showcase-frame, .requirements-card');
+      const interactive = document.querySelectorAll('.feature-card, .launcher-card, .build-feature-card, .trust-item, .download-step, .showcase-frame, .requirements-card');
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (!reduced && window.matchMedia('(pointer: fine)').matches) {
         interactive.forEach(card => {
@@ -3828,7 +3842,7 @@ body.light-theme .footer-main{color:#172019}
       if (reduce) return;
 
       // Pointer-follow light across glass surfaces.
-      const surfaces = document.querySelectorAll('.feature-card, .launcher-card, .trust-item, .showcase-frame, .comparison-shell, .faq-item');
+      const surfaces = document.querySelectorAll('.feature-card, .launcher-card, .build-feature-card, .trust-item, .showcase-frame, .comparison-shell, .faq-item');
       if (finePointer) surfaces.forEach(surface => {
         surface.addEventListener('pointermove', event => {
           const rect = surface.getBoundingClientRect();
