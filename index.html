@@ -204,15 +204,15 @@
     }
 
     .nav-shell {
-      width: min(1160px, calc(100% - 32px));
-      min-height: 68px;
+      width: min(1220px, calc(100% - 36px));
+      min-height: 64px;
       margin: 0 auto;
-      padding: 8px 10px 8px 18px;
+      padding: 7px 10px 7px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      border-radius: 999px;
+      gap: 18px;
+      border-radius: 22px;
       pointer-events: auto;
       background: linear-gradient(145deg, rgba(16,20,17,.94), rgba(7,10,8,.92));
       border: 1px solid rgba(226,241,220,.13);
@@ -255,7 +255,9 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 3px;
+      gap: 5px;
+      flex: 1 1 auto;
+      min-width: 0;
       background: transparent !important;
       border: 0 !important;
       box-shadow: none !important;
@@ -264,8 +266,8 @@
     }
 
     .nav-links a {
-      padding: 10px 14px;
-      border-radius: 999px;
+      padding: 10px 12px;
+      border-radius: 12px;
       color: #c1c9bf;
       font-size: 13px;
       font-weight: 650;
@@ -284,7 +286,7 @@
     .nav-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       flex-shrink: 0;
     }
 
@@ -1486,13 +1488,16 @@
     }
 
     .feature-card:hover::after,
-    .launcher-card:hover::after,
-    .requirements-card:hover::after,
-    .download-step:hover::after,
-    .trust-item:hover::after {
-      opacity: 1;
-      transform: translateX(75%);
-    }
+.launcher-card:hover::after,
+.trust-item:hover::after,
+.download-step:hover::after,
+.showcase-frame:hover::after,
+.requirements-card:hover::after,
+.comparison-shell:hover::after,
+.faq-item:hover::after {
+  opacity: 1;
+  transform: none;
+}
 
     .requirements-card,
     .download-step,
@@ -2495,6 +2500,295 @@ body.light-theme .footer-main{color:#172019}
       margin: 12px 0 0;
       text-align: center;
     }
+
+    /* ACCOUNT AUTHENTICATION */
+    .auth-actions { display:flex; align-items:center; gap:8px; }
+    .auth-login {
+      min-height:40px; padding:0 15px; border:1px solid rgba(255,255,255,.15);
+      border-radius:999px; background:rgba(255,255,255,.065); color:#f3f6f0;
+      font-size:12px; font-weight:800; cursor:pointer; transition:.25s ease;
+    }
+    .auth-login:hover { border-color:rgba(183,238,98,.38); background:rgba(183,238,98,.09); }
+    .profile-wrap { position:relative; }
+    .profile-trigger {
+      width:42px; height:42px; padding:0; border:1px solid rgba(183,238,98,.34);
+      border-radius:50%; overflow:hidden; background:linear-gradient(135deg,var(--lime),var(--orange));
+      color:#15190f; font-weight:900; cursor:pointer; display:grid; place-items:center;
+    }
+    .profile-trigger img { width:100%; height:100%; object-fit:cover; }
+    .profile-menu {
+      display:flex; flex-direction:column; gap:8px;
+      position:absolute; top:calc(100% + 12px); right:0; width:240px; padding:14px;
+      border:1px solid rgba(255,255,255,.13); border-radius:20px;
+      background:rgba(11,15,12,.96); box-shadow:0 22px 65px rgba(0,0,0,.5);
+      backdrop-filter:blur(24px); -webkit-backdrop-filter:blur(24px); z-index:150;
+    }
+    .profile-menu[hidden] { display:none !important; }
+    .profile-menu .profile-signout { display:block; }
+    .profile-meta { display:flex; align-items:center; gap:11px; padding:5px 4px 13px; }
+    .profile-meta img,.profile-initials {
+      width:38px; height:38px; flex:0 0 38px; border-radius:50%; object-fit:cover;
+      display:grid; place-items:center; background:linear-gradient(135deg,var(--lime),var(--orange));
+      color:#15190f; font-weight:900;
+    }
+    .profile-name { font-size:13px; font-weight:800; overflow-wrap:anywhere; }
+    .profile-email { color:var(--muted-2); font-size:11px; overflow-wrap:anywhere; }
+    .profile-divider { height:1px; background:rgba(255,255,255,.1); margin:3px 0 9px; }
+    .profile-signout {
+      width:100%; padding:10px 12px; border:0; border-radius:12px; text-align:left;
+      background:rgba(255,255,255,.055); color:#f3f6f0; font:inherit; font-size:12px;
+      cursor:pointer; transition:background .2s ease;
+    }
+    .profile-signout:hover { background:rgba(255,145,77,.13); }
+    .auth-overlay {
+      position:fixed; z-index:300; inset:0; display:grid; place-items:center; padding:22px;
+      background:rgba(0,0,0,.68); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
+      opacity:1; visibility:visible; transition:opacity .25s ease,visibility .25s ease;
+    }
+    .auth-overlay[hidden] { display:none !important; }
+    .auth-dialog {
+      width:min(440px,100%); padding:30px; border-radius:28px; position:relative;
+      background:linear-gradient(145deg,rgba(26,33,27,.98),rgba(8,12,9,.98));
+      border:1px solid rgba(220,241,213,.16);
+      box-shadow:0 35px 100px rgba(0,0,0,.58),inset 0 1px 0 rgba(255,255,255,.12);
+      animation:auth-enter .35s var(--ease) both;
+    }
+    @keyframes auth-enter { from { opacity:0; transform:translateY(14px) scale(.98); } to { opacity:1; transform:none; } }
+    .auth-close {
+      position:absolute; top:16px; right:16px; width:34px; height:34px; border-radius:50%;
+      border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.06);
+      color:#fff; font-size:20px; cursor:pointer;
+    }
+    .auth-dialog h2 { font-size:32px; margin:4px 0 8px; }
+    .auth-subtitle { color:var(--muted); font-size:13px; margin-bottom:22px; }
+    .auth-form { display:grid; gap:12px; }
+    .auth-form input {
+      width:100%; min-height:48px; padding:0 15px; border-radius:14px;
+      border:1px solid rgba(255,255,255,.13); outline:none;
+      background:rgba(255,255,255,.055); color:#fff; font-size:14px;
+    }
+    .auth-form input:focus { border-color:rgba(183,238,98,.55); box-shadow:0 0 0 3px rgba(183,238,98,.08); }
+    .auth-submit,.auth-google {
+      width:100%; min-height:49px; border:0; border-radius:999px; font-size:13px;
+      font-weight:850; cursor:pointer; transition:transform .2s ease,filter .2s ease;
+    }
+    .auth-submit { color:#15190f; background:linear-gradient(105deg,#c8f477,#a9e85d 48%,#f6aa69); }
+    .auth-google { border:1px solid rgba(255,255,255,.15); background:rgba(255,255,255,.06); color:#fff; }
+    .auth-submit:hover,.auth-google:hover { transform:translateY(-2px); filter:brightness(1.06); }
+    .auth-separator { display:flex; align-items:center; gap:12px; color:var(--muted-2); font-size:11px; margin:16px 0; }
+    .auth-separator::before,.auth-separator::after { content:""; height:1px; flex:1; background:rgba(255,255,255,.12); }
+    .auth-switch { margin:16px 0 0; text-align:center; color:var(--muted); font-size:12px; }
+    .auth-switch button,.auth-forgot {
+      border:0; padding:0; background:none; color:var(--lime); font:inherit; cursor:pointer;
+    }
+    .auth-forgot { justify-self:center; font-size:12px; }
+    .auth-error { min-height:18px; margin:0; color:#ff9b83; font-size:12px; line-height:1.45; }
+    .auth-submit:disabled,.auth-google:disabled { opacity:.55; cursor:wait; }
+    .download-main-button.is-locked { opacity:.55; filter:saturate(.55); cursor:not-allowed; }
+    @media (max-width:780px) {
+      .auth-actions { gap:5px; }
+      .auth-login { min-height:36px; padding:0 11px; font-size:11px; }
+      .profile-trigger { width:38px; height:38px; }
+      .auth-dialog { padding:26px 21px; }
+    }
+
+
+    /* FINAL POINTER GLOW: keep the light inside each card and follow the cursor. */
+    .feature-card, .launcher-card, .trust-item, .download-step,
+    .showcase-frame, .requirements-card, .comparison-shell, .faq-item {
+      position: relative;
+      isolation: isolate;
+    }
+    .feature-card::after, .launcher-card::after, .trust-item::after,
+    .download-step::after, .showcase-frame::after, .requirements-card::after,
+    .comparison-shell::after, .faq-item::after {
+      z-index: 0;
+      transform: none !important;
+      background: radial-gradient(440px circle at var(--spot-x, var(--pointer-x, 50%)) var(--spot-y, var(--pointer-y, 50%)), rgba(183,238,98,.14), transparent 58%);
+      opacity: 0;
+      transition: opacity .32s ease;
+      pointer-events: none;
+    }
+    .feature-card:hover::after, .launcher-card:hover::after, .trust-item:hover::after,
+    .download-step:hover::after, .showcase-frame:hover::after, .requirements-card:hover::after,
+    .comparison-shell:hover::after, .faq-item:hover::after { opacity: 1; }
+    .feature-card > *, .launcher-card > *, .trust-item > *, .download-step > *,
+    .showcase-frame > *, .requirements-card > *, .comparison-shell > *, .faq-item > * {
+      position: relative;
+      z-index: 1;
+    }
+
+
+    /* CUBEVISUALS ACCOUNT PAGE */
+    .profile-page[hidden] { display:none !important; }
+    .profile-page {
+      min-height:100vh; padding:132px 0 90px;
+      animation:page-enter .48s var(--ease) both;
+    }
+    .account-shell { width:min(920px,calc(100% - 44px)); margin:0 auto; }
+    .account-heading { margin:0 0 28px; }
+    .account-heading .eyebrow { margin-bottom:12px; }
+    .account-heading h1 { font-size:clamp(38px,6vw,58px); margin:0 0 10px; }
+    .account-heading p { color:var(--muted); margin:0; }
+    .account-card {
+      display:grid; grid-template-columns:260px minmax(0,1fr); gap:28px;
+      padding:28px; border-radius:30px; align-items:start;
+    }
+    .account-identity {
+      display:flex; flex-direction:column; align-items:center; text-align:center;
+      padding:20px 14px; border-radius:24px;
+      background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.012));
+      border:1px solid rgba(255,255,255,.07);
+    }
+    .account-avatar {
+      width:142px; height:142px; border-radius:50%; overflow:hidden;
+      display:grid; place-items:center; margin:0 auto 18px;
+      border:2px solid rgba(183,238,98,.48);
+      background:linear-gradient(135deg,var(--lime),var(--orange));
+      color:#15190f; font-size:38px; font-weight:900;
+      box-shadow:0 12px 40px rgba(0,0,0,.32),0 0 32px rgba(183,238,98,.10);
+    }
+    .account-avatar img { width:100%; height:100%; object-fit:cover; }
+    .account-identity h2 { font-size:22px; margin:0 0 4px; overflow-wrap:anywhere; }
+    .account-identity p { color:var(--muted-2); font-size:12px; margin:0; overflow-wrap:anywhere; }
+    .account-number {
+      margin-top:17px; padding:7px 12px; border-radius:999px;
+      color:var(--lime); background:rgba(183,238,98,.08);
+      border:1px solid rgba(183,238,98,.16); font-size:11px; font-weight:800;
+      letter-spacing:.06em;
+    }
+    .account-form { display:grid; gap:17px; min-width:0; }
+    .account-view { display:grid; gap:16px; min-width:0; }
+    .account-view[hidden], .account-form[hidden] { display:none !important; }
+    .account-view-label { color:var(--muted-2); font-size:11px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; }
+    .account-bio-view { color:var(--text); font-size:14px; line-height:1.75; overflow-wrap:anywhere; white-space:pre-wrap; min-height:44px; }
+    .account-edit-top { display:flex; justify-content:flex-end; width:100%; margin-bottom:12px; }
+    .account-icon-button { width:36px; height:36px; display:grid; place-items:center; border-radius:50%; border:1px solid rgba(183,238,98,.24); background:rgba(183,238,98,.08); color:var(--lime); cursor:pointer; font-size:17px; transition:.2s ease; }
+    .account-icon-button:hover { background:rgba(183,238,98,.16); transform:translateY(-1px); }
+    .account-avatar-wrap { position:relative; }
+    .account-avatar-edit { position:absolute; right:3px; bottom:17px; width:34px; height:34px; box-shadow:0 5px 18px rgba(0,0,0,.35); }
+    .avatar-modal { position:fixed; z-index:350; inset:0; display:grid; place-items:center; padding:20px; background:rgba(0,0,0,.72); backdrop-filter:blur(14px); }
+    .avatar-modal[hidden] { display:none !important; }
+    .avatar-dialog { width:min(430px,100%); padding:24px; border-radius:24px; border:1px solid rgba(255,255,255,.14); background:linear-gradient(145deg,rgba(26,33,27,.98),rgba(8,12,9,.98)); box-shadow:0 30px 90px rgba(0,0,0,.55); }
+    .avatar-dialog h3 { margin:0 0 7px; font-size:21px; }
+    .avatar-dialog p { margin:0 0 18px; color:var(--muted); font-size:12px; line-height:1.5; }
+    .avatar-dropzone { display:grid; place-items:center; gap:8px; min-height:150px; padding:20px; border:1px dashed rgba(183,238,98,.4); border-radius:18px; background:rgba(183,238,98,.045); text-align:center; color:var(--muted); font-size:12px; cursor:pointer; transition:.2s ease; }
+    .avatar-dropzone.dragover { border-color:var(--lime); background:rgba(183,238,98,.12); }
+    .avatar-dropzone strong { color:var(--text); font-size:13px; }
+    .avatar-dialog-actions { display:flex; flex-wrap:wrap; gap:9px; justify-content:flex-end; margin-top:17px; }
+    .account-edit-note { color:var(--muted-2); font-size:11px; line-height:1.5; }
+    .account-field { display:grid; gap:7px; }
+    .account-field label { color:#dce5d8; font-size:12px; font-weight:750; }
+    .account-field input,.account-field textarea {
+      width:100%; min-width:0; padding:13px 15px; border-radius:14px;
+      border:1px solid rgba(255,255,255,.12); outline:none;
+      color:var(--text); background:rgba(0,0,0,.22); font:inherit; font-size:14px;
+      transition:border-color .2s ease,background .2s ease,box-shadow .2s ease;
+    }
+    .account-field input:focus,.account-field textarea:focus {
+      border-color:rgba(183,238,98,.48); background:rgba(0,0,0,.32);
+      box-shadow:0 0 0 3px rgba(183,238,98,.07);
+    }
+    .account-field textarea { min-height:112px; resize:vertical; }
+    .account-field input[readonly] { color:var(--muted); cursor:not-allowed; }
+    .account-hint { color:var(--muted-2); font-size:11px; line-height:1.55; }
+    .account-avatar-tools { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; }
+    .account-file { display:none; }
+    .account-actions { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:3px; }
+    .account-status { min-height:20px; color:var(--muted); font-size:12px; }
+    .account-status.success { color:var(--lime); }
+    .account-status.error { color:#ff9b80; }
+    .account-danger {
+      margin-top:18px; padding:20px 22px; border-radius:22px;
+      display:flex; align-items:center; justify-content:space-between; gap:16px;
+      border:1px solid rgba(255,145,77,.18);
+      background:linear-gradient(145deg,rgba(255,145,77,.055),rgba(255,255,255,.018));
+    }
+    .account-danger strong { display:block; font-size:13px; margin-bottom:3px; }
+    .account-danger span { color:var(--muted-2); font-size:11px; }
+    .account-signout {
+      border:1px solid rgba(255,145,77,.28); border-radius:999px;
+      padding:10px 15px; color:#ffd0b5; background:rgba(255,145,77,.09);
+      font:inherit; font-size:12px; font-weight:800; cursor:pointer;
+    }
+    .account-signout:hover { background:rgba(255,145,77,.16); }
+    body.profile-active .nav-download { display:none; }
+    body.profile-active .nav-back { display:inline-flex; }
+    body.profile-active .nav-links a { color:#c1c9bf; }
+    @media(max-width:720px) {
+      .account-card { grid-template-columns:1fr; padding:17px; gap:17px; }
+      .account-identity { padding:18px 12px; }
+      .account-avatar { width:118px; height:118px; }
+      .account-danger { align-items:flex-start; flex-direction:column; }
+      .profile-page { padding-top:112px; }
+    }
+
+  
+/* Account/auth refinement: consistent contrast in both themes. */
+.auth-actions { gap:10px; }
+.profile-menu { gap:9px; }
+.profile-menu .profile-signout + .profile-signout { margin-top:2px; }
+.auth-socials { display:grid; gap:9px; margin-top:14px; }
+.auth-social { width:100%; min-height:48px; display:flex; align-items:center; justify-content:center; gap:11px; border-radius:14px; font:inherit; font-size:13px; font-weight:800; cursor:pointer; transition:transform .18s ease,filter .18s ease,box-shadow .18s ease; }
+.auth-social:hover { transform:translateY(-1px); filter:brightness(1.04); }
+.auth-social svg { width:20px; height:20px; flex:0 0 20px; }
+.auth-google { background:#fff !important; color:#202124 !important; border:1px solid #dadce0 !important; box-shadow:0 2px 6px rgba(0,0,0,.12); }
+.auth-yandex { background:#fc3f1d; color:#fff; border:1px solid #fc3f1d; }
+.auth-vk { background:#0077ff; color:#fff; border:1px solid #0077ff; }
+.social-mark { width:22px; height:22px; display:grid; place-items:center; font-weight:900; }
+.yandex-mark { width:21px; height:21px; color:#fff; flex:0 0 21px; }
+.vk-mark { width:25px; height:17px; color:#fff; flex:0 0 25px; }
+.auth-separator { margin:14px 0 8px; }
+.confirm-overlay { position:fixed; inset:0; z-index:420; display:grid; place-items:center; padding:20px; background:rgba(0,0,0,.62); backdrop-filter:blur(13px); -webkit-backdrop-filter:blur(13px); }
+.confirm-overlay[hidden] { display:none !important; }
+.confirm-dialog { width:min(390px,100%); padding:27px; border-radius:25px; background:linear-gradient(145deg,#1b241d,#0c110e); border:1px solid rgba(220,241,213,.15); color:#f3f6f0; box-shadow:0 30px 90px rgba(0,0,0,.48); }
+.confirm-icon { width:42px; height:42px; display:grid; place-items:center; border-radius:14px; color:#ffb48c; background:rgba(255,145,77,.12); font-size:20px; }
+.confirm-dialog h3 { margin:17px 0 7px; font-size:21px; }
+.confirm-dialog p { margin:0; color:#aab5aa; font-size:13px; line-height:1.55; }
+.confirm-actions { display:flex; justify-content:flex-end; gap:9px; margin-top:23px; }
+.confirm-actions button { min-height:40px; padding:0 16px; border-radius:999px; font:inherit; font-size:12px; font-weight:800; cursor:pointer; }
+.confirm-cancel { color:#e7eee6; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.13); }
+.confirm-accept { color:#24150e; background:#ffad7c; border:1px solid #ffad7c; }
+body.light-theme .auth-login { color:#203025; background:rgba(255,255,255,.82); border-color:rgba(30,50,30,.18); }
+body.light-theme .profile-menu { background:rgba(255,255,255,.97); color:#1c2a20; border-color:rgba(30,50,30,.14); box-shadow:0 22px 65px rgba(30,45,30,.18); }
+body.light-theme .profile-name { color:#1c2a20; }
+body.light-theme .profile-email { color:#68756a; }
+body.light-theme .profile-divider { background:rgba(30,50,30,.12); }
+body.light-theme .profile-signout { color:#26352a; background:rgba(30,50,30,.055); }
+body.light-theme .profile-signout:hover { background:rgba(30,50,30,.1); }
+body.light-theme .auth-dialog { background:linear-gradient(145deg,rgba(255,255,255,.99),rgba(243,247,241,.99)); color:#1b2a1e; border-color:rgba(30,50,30,.13); box-shadow:0 35px 100px rgba(30,45,30,.22); }
+body.light-theme .auth-subtitle, body.light-theme .auth-switch { color:#647166; }
+body.light-theme .auth-close { color:#253328; background:rgba(30,50,30,.06); border-color:rgba(30,50,30,.14); }
+body.light-theme .auth-form input { color:#1b2a1e; background:#fff; border-color:rgba(30,50,30,.18); }
+body.light-theme .auth-form input::placeholder { color:#89958a; }
+body.light-theme .auth-separator::before, body.light-theme .auth-separator::after { background:rgba(30,50,30,.16); }
+body.light-theme .auth-forgot, body.light-theme .auth-switch button { color:#547d27; }
+body.light-theme .auth-error { color:#b43e2d; }
+body.light-theme .account-card { color:#1b2a1e; background:rgba(255,255,255,.88); border-color:rgba(30,50,30,.13); }
+body.light-theme .account-heading p, body.light-theme .account-display-email, body.light-theme .account-view-label, body.light-theme .account-hint, body.light-theme .account-edit-note { color:#647166; }
+body.light-theme .account-bio-view, body.light-theme .account-content, body.light-theme .account-identity h2 { color:#1b2a1e; }
+body.light-theme .account-field input, body.light-theme .account-field textarea { color:#1b2a1e; background:#fff; border-color:rgba(30,50,30,.18); }
+body.light-theme .account-field input[readonly] { color:#69766b; }
+body.light-theme .account-danger { background:rgba(255,145,77,.07); border-color:rgba(190,95,45,.18); }
+body.light-theme .account-danger strong { color:#27352a; }
+body.light-theme .account-danger span { color:#68756a; }
+body.light-theme .account-signout { color:#9b4c27; background:rgba(255,145,77,.1); }
+body.light-theme .avatar-dialog { background:linear-gradient(145deg,#fff,#f3f7f1); color:#1b2a1e; border-color:rgba(30,50,30,.14); box-shadow:0 30px 90px rgba(30,45,30,.2); }
+body.light-theme .avatar-dialog p, body.light-theme .avatar-dialog .account-hint { color:#647166; }
+body.light-theme .avatar-dropzone { color:#27352a; background:rgba(30,50,30,.045); border-color:rgba(30,50,30,.2); }
+body.light-theme .confirm-dialog { background:linear-gradient(145deg,#fff,#f2f6f0); color:#1b2a1e; border-color:rgba(30,50,30,.14); box-shadow:0 30px 90px rgba(30,45,30,.22); }
+body.light-theme .confirm-dialog p { color:#647166; }
+body.light-theme .confirm-cancel { color:#27352a; background:rgba(30,50,30,.06); border-color:rgba(30,50,30,.15); }
+@media(max-width:600px) { .auth-dialog { max-height:calc(100dvh - 28px); overflow:auto; padding:25px 19px; } .confirm-dialog { padding:23px; } .auth-social { min-height:46px; } }
+
+/* CubeVisuals compact navigation refinement */
+.site-header{top:12px}
+.nav-shell{box-sizing:border-box}
+.nav-links a{letter-spacing:-.01em}
+.nav-actions{margin-left:auto}
+@media(max-width:900px){.nav-shell{width:calc(100% - 24px);gap:10px;padding-left:12px}.nav-links a{padding:9px 10px;font-size:12px}}
+@media(max-width:760px){.site-header{top:8px}.nav-shell{min-height:58px;border-radius:19px}.nav-actions{gap:6px}}
+
 </style>
 </head>
 
@@ -2529,10 +2823,23 @@ body.light-theme .footer-main{color:#172019}
       </div>
 
       <div class="nav-actions">
-        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Переключить тему" title="Переключить тему">☼</button>
-        <div class="lang-switch" role="group" data-i18n-aria="langAria" aria-label="Выбор языка">
-          <button class="lang-btn" type="button" data-lang="ru" aria-pressed="true">RU</button>
-          <button class="lang-btn" type="button" data-lang="en" aria-pressed="false">EN</button>
+        <div class="auth-actions">
+          <button class="auth-login" id="authOpen" type="button" data-auth-text="loginButton">Войти</button>
+          <div class="profile-wrap" id="profileWrap" hidden>
+            <button class="profile-trigger" id="profileTrigger" type="button" aria-label="Открыть профиль" aria-expanded="false">CV</button>
+            <div class="profile-menu" id="profileMenu" hidden>
+              <div class="profile-meta">
+                <div class="profile-initials" id="profileInitials">CV</div>
+                <div>
+                  <div class="profile-name" id="profileName">Пользователь</div>
+                  <div class="profile-email" id="profileEmail"></div>
+                </div>
+              </div>
+              <div class="profile-divider"></div>
+              <button class="profile-signout profile-open-page" id="profileOpenPage" type="button" data-auth-text="openProfile">Открыть профиль</button>
+              <button class="profile-signout" id="authSignOut" type="button" data-auth-text="signOut">Выйти из аккаунта</button>
+            </div>
+          </div>
         </div>
         <a class="button button-primary button-small nav-download" data-glass="button" href="#download">
           <span data-i18n="nav.download">Скачать</span> <span aria-hidden="true">↗</span>
@@ -2888,7 +3195,7 @@ body.light-theme .footer-main{color:#172019}
     <section class="download-hero">
       <div class="container">
         <a class="back-link" href="#home">
-          <span aria-hidden="true">←</span> <span data-i18n="download.back">Вернуться на главную</span>
+          <span aria-hidden="true">←</span> <span data-i18n="download.back" data-i18n="profile.back">Вернуться на главную</span>
         </a>
 
         <div class="download-hero-grid">
@@ -3016,6 +3323,128 @@ body.light-theme .footer-main{color:#172019}
       </div>
     </section>
   </main>
+
+
+
+
+  <main class="profile-page" id="profilePage" hidden>
+    <div class="account-shell">
+      <a class="back-link" href="#home"><span aria-hidden="true">←</span> <span data-i18n="profile.back">Вернуться на главную</span></a>
+      <div class="account-heading">
+        <span class="eyebrow">CUBEVISUALS ACCOUNT</span>
+        <h1>Твой <span class="gradient-text" data-i18n="profile.titleSuffix">профиль.</span></h1>
+        <p data-i18n="profile.subtitle">Информация о твоём аккаунте CubeVisuals.</p>
+      </div>
+      <section class="account-card glass">
+        <aside class="account-identity">
+          <div class="account-avatar-wrap">
+            <div class="account-avatar" id="accountAvatar">CV</div>
+            <button class="account-icon-button account-avatar-edit" id="accountAvatarEdit" type="button" aria-label="Изменить фото" title="Изменить фото" data-auth-aria="editPhoto">✎</button>
+          </div>
+          <h2 id="accountDisplayName">Пользователь</h2>
+          <p id="accountDisplayEmail"></p>
+          <div class="account-number" id="accountMemberNumber">УЧАСТНИК</div>
+        </aside>
+        <div class="account-content">
+          <div class="account-edit-top">
+            <button class="account-icon-button" id="accountEditToggle" type="button" aria-label="Редактировать профиль" title="Редактировать профиль" data-auth-aria="editProfile">✎</button>
+          </div>
+          <div class="account-view" id="accountView">
+            <div>
+              <div class="account-view-label" data-i18n="profile.bio">О себе</div>
+              <div class="account-bio-view" id="accountBioView" data-i18n="profile.emptyBio">Пока здесь ничего нет.</div>
+            </div>
+            <div>
+              <div class="account-view-label" data-i18n="profile.email">Электронная почта</div>
+              <div class="account-bio-view" id="accountEmailView"></div>
+            </div>
+          </div>
+          <form class="account-form" id="accountForm" hidden>
+            <div class="account-field">
+              <label for="accountUsername" data-i18n="profile.username">Никнейм</label>
+              <input id="accountUsername" type="text" minlength="3" maxlength="16" pattern="[A-Za-z0-9_]{3,16}" autocomplete="username" required>
+              <span class="account-hint" data-i18n="profile.usernameHint">3–16 символов: латинские буквы, цифры и подчёркивание.</span>
+            </div>
+            <div class="account-field">
+              <label for="accountEmail" data-i18n="profile.email">Электронная почта</label>
+              <input id="accountEmail" type="email" autocomplete="email" required>
+              <span class="account-hint" data-i18n="profile.emailHint">После смены адреса может потребоваться повторный вход.</span>
+            </div>
+            <div class="account-field">
+              <label for="accountBio" data-i18n="profile.bio">О себе</label>
+              <textarea id="accountBio" maxlength="500" placeholder="Расскажи немного о себе..." data-i18n-placeholder="profile.bioPlaceholder"></textarea>
+              <span class="account-hint" data-i18n="profile.bioHint">До 500 символов.</span>
+            </div>
+            <div class="account-actions">
+              <button class="button button-primary button-small" id="accountSave" type="submit" data-i18n="profile.save">Сохранить</button>
+              <button class="button button-secondary button-small" id="accountCancel" type="button" data-i18n="common.cancel">Отмена</button>
+            </div>
+            <div class="account-edit-note" data-i18n="profile.emailNote">Для смены почты используются настройки безопасности аккаунта.</div>
+            <div class="account-status" id="accountStatus" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </section>
+      <section class="account-danger">
+        <div><strong data-i18n="profile.logoutTitle">Выход из аккаунта</strong><span data-i18n="profile.logoutDesc">Завершить текущий сеанс на этом устройстве.</span></div>
+        <button class="account-signout" id="accountSignOut" type="button" data-auth-text="signOut">Выйти из аккаунта</button>
+      </section>
+    </div>
+  </main>
+
+  <section class="avatar-modal" id="avatarModal" hidden aria-modal="true" role="dialog" aria-labelledby="avatarModalTitle">
+    <div class="avatar-dialog">
+      <h3 id="avatarModalTitle" data-i18n="avatar.title">Фото профиля</h3>
+      <p data-i18n="avatar.desc">Выбери изображение или перетащи его в область ниже. Поддерживаются PNG, JPG и WebP.</p>
+      <label class="avatar-dropzone" id="avatarDropzone" for="accountAvatarFile">
+        <strong data-i18n="avatar.dropTitle">Перетащи фото сюда</strong>
+        <span data-i18n="avatar.dropAction">или нажми, чтобы выбрать файл</span>
+        <span class="account-hint" data-i18n="avatar.maxSize">Максимальный размер файла: 12 МБ</span>
+      </label>
+      <input class="account-file" id="accountAvatarFile" type="file" accept="image/png,image/jpeg,image/webp">
+      <div class="avatar-dialog-actions">
+        <button class="button button-secondary button-small" id="accountRemoveAvatar" type="button" data-i18n="avatar.remove">Удалить фото</button>
+        <button class="button button-secondary button-small" id="avatarModalCancel" type="button" data-i18n="common.cancel">Отмена</button>
+        <button class="button button-primary button-small" id="avatarModalSave" type="button" disabled data-i18n="avatar.save">Сохранить фото</button>
+      </div>
+      <div class="account-status" id="avatarStatus" role="status" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="confirm-overlay" id="logoutConfirm" hidden aria-modal="true" role="dialog" aria-labelledby="logoutConfirmTitle">
+    <div class="confirm-dialog">
+      <span class="confirm-icon" aria-hidden="true">↗</span>
+      <h3 id="logoutConfirmTitle">Выйти из аккаунта?</h3>
+      <p id="logoutConfirmText">Ты действительно хочешь завершить текущий сеанс?</p>
+      <div class="confirm-actions">
+        <button class="confirm-cancel" id="logoutCancel" type="button">Отмена</button>
+        <button class="confirm-accept" id="logoutAccept" type="button">Выйти</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="auth-overlay" id="authOverlay" hidden aria-modal="true" role="dialog" aria-labelledby="authTitle">
+    <div class="auth-dialog">
+      <button class="auth-close" id="authClose" type="button" aria-label="Закрыть" data-auth-aria="close">×</button>
+      <span class="eyebrow" id="authEyebrow">CUBEVISUALS ACCOUNT</span>
+      <h2 id="authTitle">Вход в аккаунт</h2>
+      <p class="auth-subtitle" id="authSubtitle">Войди, чтобы скачать CubeVisuals Launcher.</p>
+      <form class="auth-form" id="authForm">
+        <input id="authName" type="text" autocomplete="username" placeholder="Никнейм (3–16 символов, латиница)" maxlength="16" pattern="[A-Za-z0-9_]{3,16}" hidden>
+        <input id="authEmail" type="email" autocomplete="email" placeholder="Электронная почта" required>
+        <input id="authPassword" type="password" autocomplete="current-password" placeholder="Пароль" minlength="6" required>
+        <button class="auth-submit" id="authSubmit" type="submit">Войти</button>
+        <button class="auth-forgot" id="authForgot" type="button">Забыли пароль?</button>
+      </form>
+      <div class="auth-separator" id="authSeparator">или</div>
+      <div class="auth-socials">
+        <button class="auth-social auth-google" id="authGoogle" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M21.35 12.23c0-.72-.06-1.42-.18-2.09H12v3.96h5.24a4.48 4.48 0 0 1-1.94 2.94v2.45h3.14c1.84-1.7 2.91-4.2 2.91-7.26Z"/><path fill="#34A853" d="M12 21.6c2.63 0 4.84-.87 6.45-2.36l-3.14-2.45c-.87.58-1.98.93-3.31.93-2.54 0-4.69-1.71-5.46-4.01H3.3v2.53A9.74 9.74 0 0 0 12 21.6Z"/><path fill="#FBBC05" d="M6.54 13.71a5.85 5.85 0 0 1 0-3.42V7.76H3.3a9.7 9.7 0 0 0 0 8.48l3.24-2.53Z"/><path fill="#EA4335" d="M12 6.28c1.43 0 2.71.49 3.72 1.47l2.79-2.79C16.83 3.37 14.62 2.4 12 2.4a9.74 9.74 0 0 0-8.7 5.36l3.24 2.53C7.31 7.99 9.46 6.28 12 6.28Z"/></svg><span>Продолжить с Google</span></button>
+        <button class="auth-social auth-yandex" id="authYandex" type="button"><svg class="social-mark yandex-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.2 3H10c-4.1 0-6.7 2.4-6.7 6.1 0 3 1.6 5 4.3 5.8L3 21h4.5l4.3-7.1h1.1V21h4V3h-2.7Zm-1.3 8h-1.5c-2.4 0-3.8-.9-3.8-2.9s1.3-3 3.8-3h1.5Z" fill="currentColor"/></svg><span>Продолжить с Яндекс ID</span></button>
+        <button class="auth-social auth-vk" id="authVK" type="button"><svg class="social-mark vk-mark" viewBox="0 0 32 20" aria-hidden="true"><path d="M2 3h4.1c.2 6.2 2.9 8.8 5 9.4V3h3.9v5.4c2.1-.2 4.3-2.2 5-5.4h3.9c-.4 3.7-2.8 6.2-4.4 7.2 1.6.8 4 3 4.9 6.8h-4.3c-.8-2.9-2.8-5.1-5.1-5.3V17h-.5C7.2 17 2.3 11.7 2 3Z" fill="currentColor"/></svg><span>Продолжить с VK ID</span></button>
+      </div>
+      <p class="auth-error" id="authError" role="status" aria-live="polite"></p>
+      <p class="auth-switch"><span id="authSwitchText">Нет аккаунта?</span> <button id="authSwitch" type="button">Зарегистрироваться</button></p>
+    </div>
+  </section>
 
   <script src="https://cdn.jsdelivr.net/gh/millkivey/liquid-glass@1/dist/liquid-glass.min.js"></script>
 
@@ -3235,7 +3664,29 @@ body.light-theme .footer-main{color:#172019}
           'alt.clientMain': 'Интерфейс Minecraft-клиента CubeVisuals',
           'alt.launcherSettings': 'Настройки лаунчера CubeVisuals',
           'alt.before': 'Minecraft до применения оформления',
-          'alt.after': 'Minecraft после применения оформления'
+          'alt.after': 'Minecraft после применения оформления',
+          'auth.loginButton': 'Войти', 'auth.openProfile': 'Открыть профиль', 'auth.signOut': 'Выйти из аккаунта',
+          'auth.titleLogin': 'Вход в аккаунт', 'auth.titleRegister': 'Создать аккаунт',
+          'auth.subtitleLogin': 'Войди, чтобы скачать CubeVisuals Launcher.',
+          'auth.subtitleRegister': 'Зарегистрируйся, чтобы пользоваться загрузками CubeVisuals.',
+          'auth.submitLogin': 'Войти', 'auth.submitRegister': 'Зарегистрироваться',
+          'auth.switchLogin': 'Войти', 'auth.switchRegister': 'Зарегистрироваться',
+          'auth.switchTextLogin': 'Нет аккаунта?', 'auth.switchTextRegister': 'Уже есть аккаунт?',
+          'auth.emailPlaceholder': 'Электронная почта', 'auth.passwordPlaceholder': 'Пароль',
+          'auth.namePlaceholder': 'Никнейм (3–16 символов, латиница)', 'auth.forgot': 'Забыли пароль?',
+          'auth.or': 'или', 'auth.google': 'Продолжить с Google', 'auth.yandex': 'Продолжить с Яндекс ID', 'auth.vk': 'Продолжить с VK ID',
+          'auth.close': 'Закрыть', 'auth.providerSetup': 'Вход через этот сервис пока не подключён. Для активации нужны настройки приложения разработчика.',
+          'auth.logoutConfirmTitle': 'Выйти из аккаунта?', 'auth.logoutConfirmText': 'Ты действительно хочешь завершить текущий сеанс?',
+          'auth.logoutAccept': 'Выйти', 'auth.cancel': 'Отмена',
+          'profile.back': 'Вернуться на главную', 'profile.titlePrefix': 'Твой ', 'profile.titleSuffix': 'профиль.',
+          'profile.subtitle': 'Информация о твоём аккаунте CubeVisuals.', 'profile.bio': 'О себе', 'profile.emptyBio': 'Пока здесь ничего нет.',
+          'profile.email': 'Электронная почта', 'profile.username': 'Никнейм', 'profile.usernameHint': '3–16 символов: латинские буквы, цифры и подчёркивание.',
+          'profile.emailHint': 'После смены адреса может потребоваться повторный вход.', 'profile.bioPlaceholder': 'Расскажи немного о себе...',
+          'profile.bioHint': 'До 500 символов.', 'profile.save': 'Сохранить', 'profile.emailNote': 'Для смены почты используются настройки безопасности аккаунта.',
+          'profile.logoutTitle': 'Выход из аккаунта', 'profile.logoutDesc': 'Завершить текущий сеанс на этом устройстве.',
+          'avatar.title': 'Фото профиля', 'avatar.desc': 'Выбери изображение или перетащи его в область ниже. Поддерживаются PNG, JPG и WebP.',
+          'avatar.dropTitle': 'Перетащи фото сюда', 'avatar.dropAction': 'или нажми, чтобы выбрать файл', 'avatar.maxSize': 'Максимальный размер файла: 12 МБ',
+          'avatar.remove': 'Удалить фото', 'avatar.save': 'Сохранить фото', 'common.cancel': 'Отмена'
         },
         en: {
           pageTitle: 'CubeVisuals — Minecraft Client & Launcher',
@@ -3400,7 +3851,29 @@ body.light-theme .footer-main{color:#172019}
           'alt.clientMain': 'CubeVisuals Minecraft client interface',
           'alt.launcherSettings': 'CubeVisuals launcher settings',
           'alt.before': 'Minecraft before applying styling',
-          'alt.after': 'Minecraft after applying styling'
+          'alt.after': 'Minecraft after applying styling',
+          'auth.loginButton': 'Sign in', 'auth.openProfile': 'Open profile', 'auth.signOut': 'Sign out',
+          'auth.titleLogin': 'Sign in to your account', 'auth.titleRegister': 'Create an account',
+          'auth.subtitleLogin': 'Sign in to download CubeVisuals Launcher.',
+          'auth.subtitleRegister': 'Create an account to access CubeVisuals downloads.',
+          'auth.submitLogin': 'Sign in', 'auth.submitRegister': 'Create account',
+          'auth.switchLogin': 'Sign in', 'auth.switchRegister': 'Create account',
+          'auth.switchTextLogin': 'No account yet?', 'auth.switchTextRegister': 'Already have an account?',
+          'auth.emailPlaceholder': 'Email address', 'auth.passwordPlaceholder': 'Password',
+          'auth.namePlaceholder': 'Username (3–16 characters, Latin letters)', 'auth.forgot': 'Forgot password?',
+          'auth.or': 'or', 'auth.google': 'Continue with Google', 'auth.yandex': 'Continue with Yandex ID', 'auth.vk': 'Continue with VK ID',
+          'auth.close': 'Close', 'auth.providerSetup': 'Sign-in with this provider is not connected yet. Developer app credentials are required to enable it.',
+          'auth.logoutConfirmTitle': 'Sign out?', 'auth.logoutConfirmText': 'Do you really want to end this session?',
+          'auth.logoutAccept': 'Sign out', 'auth.cancel': 'Cancel',
+          'profile.back': 'Back to home', 'profile.titlePrefix': 'Your ', 'profile.titleSuffix': 'profile.',
+          'profile.subtitle': 'Your CubeVisuals account information.', 'profile.bio': 'About me', 'profile.emptyBio': 'Nothing here yet.',
+          'profile.email': 'Email address', 'profile.username': 'Username', 'profile.usernameHint': '3–16 characters: Latin letters, numbers, and underscores.',
+          'profile.emailHint': 'You may need to sign in again after changing your email.', 'profile.bioPlaceholder': 'Tell us a little about yourself...',
+          'profile.bioHint': 'Up to 500 characters.', 'profile.save': 'Save changes', 'profile.emailNote': 'Changing your email may require additional account security checks.',
+          'profile.logoutTitle': 'Sign out', 'profile.logoutDesc': 'End the current session on this device.',
+          'avatar.title': 'Profile photo', 'avatar.desc': 'Choose an image or drag it into the area below. PNG, JPG, and WebP are supported.',
+          'avatar.dropTitle': 'Drop your photo here', 'avatar.dropAction': 'or click to choose a file', 'avatar.maxSize': 'Maximum file size: 12 MB',
+          'avatar.remove': 'Remove photo', 'avatar.save': 'Save photo', 'common.cancel': 'Cancel'
         }
       };
 
@@ -3409,11 +3882,10 @@ body.light-theme .footer-main{color:#172019}
           const saved = localStorage.getItem('cubevisuals_lang');
           if (saved === 'ru' || saved === 'en') return saved;
         } catch (_) {}
-        const browserLang = (navigator.language || 'ru').toLowerCase();
-        return browserLang.startsWith('ru') ? 'ru' : 'en';
+        return 'ru';
       };
 
-      let currentLang = detectInitialLang();
+      let currentLang = 'ru';
       let installerBytes = null;
 
       const formatFileSize = (bytes, lang) => {
@@ -3432,7 +3904,7 @@ body.light-theme .footer-main{color:#172019}
       };
 
       const applyLanguage = (lang) => {
-        currentLang = lang === 'en' ? 'en' : 'ru';
+        currentLang = 'ru';
         const dict = I18N[currentLang];
         document.documentElement.lang = currentLang;
         document.title = dict.pageTitle;
@@ -3455,6 +3927,12 @@ body.light-theme .footer-main{color:#172019}
           const key = el.getAttribute('data-i18n-alt');
           if (dict[key] !== undefined) el.setAttribute('alt', dict[key]);
         });
+
+        $$('[data-i18n-placeholder]').forEach(el => {
+          const key = el.getAttribute('data-i18n-placeholder');
+          if (dict[key] !== undefined) el.setAttribute('placeholder', dict[key]);
+        });
+        window.dispatchEvent(new CustomEvent('cubevisuals:language', { detail: { lang: currentLang } }));
 
         $$('.lang-btn').forEach(btn => {
           const active = btn.getAttribute('data-lang') === currentLang;
@@ -3499,19 +3977,14 @@ body.light-theme .footer-main{color:#172019}
         });
       });
 
-      // THEME AND COOKIE PREFERENCES
-      const themeToggle = $('#themeToggle');
-      const setTheme = theme => {
-        const light = theme === 'light';
-        document.body.classList.toggle('light-theme', light);
-        const themeMeta = document.querySelector('meta[name=theme-color]');
-        if (themeMeta) themeMeta.setAttribute('content', light ? '#f5f7f2' : '#090b0a');
-        if (themeToggle) { themeToggle.textContent = light ? '☾' : '☼'; themeToggle.setAttribute('aria-pressed', String(light)); themeToggle.title = currentLang === 'ru' ? (light ? 'Тёмная тема' : 'Светлая тема') : (light ? 'Dark theme' : 'Light theme'); }
-        try { localStorage.setItem('cubevisuals_theme', light ? 'light' : 'dark'); } catch (_) {}
-      };
-      let savedTheme = 'dark'; try { savedTheme = localStorage.getItem('cubevisuals_theme') || 'dark'; } catch (_) {}
-      setTheme(savedTheme);
-      themeToggle?.addEventListener('click', () => setTheme(document.body.classList.contains('light-theme') ? 'dark' : 'light'));
+      // FIXED DARK APPEARANCE + COOKIE PREFERENCES
+      const themeToggle = null;
+      document.body.classList.remove('light-theme');
+      document.documentElement.style.colorScheme = 'dark';
+      const themeMeta = document.querySelector('meta[name=theme-color]');
+      if (themeMeta) themeMeta.setAttribute('content', '#090b0a');
+      try { localStorage.setItem('cubevisuals_theme', 'dark'); } catch (_) {}
+      try { localStorage.setItem('cubevisuals_lang', 'ru'); } catch (_) {}
       const cookieNotice = $('#cookieNotice');
       let cookieChoice = null; try { cookieChoice = localStorage.getItem('cubevisuals_cookie_consent'); } catch (_) {}
       if (!cookieChoice && cookieNotice) cookieNotice.hidden = false;
@@ -3598,6 +4071,7 @@ body.light-theme .footer-main{color:#172019}
 
       const homePage = $('#homePage');
       const downloadPage = $('#downloadPage');
+      const profilePage = $('#profilePage');
 
       const downloadObserver = 'IntersectionObserver' in window
         ? new IntersectionObserver((entries, observer) => {
@@ -3615,12 +4089,17 @@ body.light-theme .footer-main{color:#172019}
 
       const renderPage = () => {
         const isDownload = window.location.hash === '#download';
-        const wasDownload = document.body.classList.contains('download-active');
-        const pageChanged = wasDownload !== isDownload;
+        const isProfile = window.location.hash === '#profile';
+        const previousPage = document.body.dataset.activePage || 'home';
+        const activePage = isProfile ? 'profile' : (isDownload ? 'download' : 'home');
+        const pageChanged = previousPage !== activePage;
+        document.body.dataset.activePage = activePage;
 
         document.body.classList.toggle('download-active', isDownload);
-        homePage.hidden = isDownload;
+        document.body.classList.toggle('profile-active', isProfile);
+        homePage.hidden = isDownload || isProfile;
         downloadPage.hidden = !isDownload;
+        profilePage.hidden = !isProfile;
 
         closeMenu();
 
@@ -3653,7 +4132,7 @@ body.light-theme .footer-main{color:#172019}
 
           if (targetHash === '#download') return;
 
-          if (window.location.hash === targetHash && !downloadPage.hidden) {
+          if (window.location.hash === targetHash && (!downloadPage.hidden || !profilePage.hidden)) {
             event.preventDefault();
             window.location.hash = '#home';
 
@@ -3664,7 +4143,7 @@ body.light-theme .footer-main{color:#172019}
                 block: 'start'
               });
             });
-          } else if (!downloadPage.hidden) {
+          } else if (!downloadPage.hidden || !profilePage.hidden) {
             event.preventDefault();
             window.location.hash = targetHash;
 
@@ -3826,6 +4305,612 @@ body.light-theme .footer-main{color:#172019}
         targets.forEach(target => navObserver.observe(target));
       }
     })();
+  </script>
+
+
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js';
+    import {
+      getAuth, onAuthStateChanged, createUserWithEmailAndPassword,
+      signInWithEmailAndPassword, GoogleAuthProvider, signInWithPopup,
+      updateProfile, updateEmail, sendPasswordResetEmail, signOut,
+      setPersistence, browserLocalPersistence
+    } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
+    import {
+      getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, writeBatch, serverTimestamp
+    } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
+
+    const firebaseConfig = {
+      apiKey: 'AIzaSyAzjAAvuoWRbjAlTg9DL7p1PUeUblPosLA',
+      authDomain: 'cubevisuals-17ba2.firebaseapp.com',
+      projectId: 'cubevisuals-17ba2',
+      storageBucket: 'cubevisuals-17ba2.firebasestorage.app',
+      messagingSenderId: '545305166913',
+      appId: '1:545305166913:web:41cc6bee1baa6f953bb2c0',
+      measurementId: 'G-F113M1PRWG'
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    await setPersistence(auth, browserLocalPersistence);
+    const db = getFirestore(app);
+    const googleProvider = new GoogleAuthProvider();
+    googleProvider.setCustomParameters({ prompt: 'select_account' });
+
+    const $ = id => document.getElementById(id);
+    const overlay = $('authOverlay');
+    const form = $('authForm');
+    const nameInput = $('authName');
+    const emailInput = $('authEmail');
+    const passwordInput = $('authPassword');
+    const errorBox = $('authError');
+    const openModal = () => { overlay.hidden = false; errorBox.textContent = ''; setTimeout(() => emailInput.focus(), 30); };
+    const closeModal = () => { overlay.hidden = true; errorBox.textContent = ''; };
+    let mode = 'login';
+    let currentUser = null;
+    let currentProfile = null;
+    let pendingAvatarDataUrl = undefined;
+    const authText = {
+      ru: { loginButton:'Войти', openProfile:'Открыть профиль', signOut:'Выйти из аккаунта', titleLogin:'Вход в аккаунт', titleRegister:'Создать аккаунт', subtitleLogin:'Войди, чтобы скачать CubeVisuals Launcher.', subtitleRegister:'Зарегистрируйся, чтобы пользоваться загрузками CubeVisuals.', submitLogin:'Войти', submitRegister:'Зарегистрироваться', switchLogin:'Войти', switchRegister:'Зарегистрироваться', switchTextLogin:'Нет аккаунта?', switchTextRegister:'Уже есть аккаунт?', email:'Электронная почта', password:'Пароль', name:'Никнейм (3–16 символов, латиница)', forgot:'Забыли пароль?', or:'или', google:'Продолжить с Google', yandex:'Продолжить с Яндекс ID', vk:'Продолжить с VK ID', close:'Закрыть', editPhoto:'Изменить фото', editProfile:'Редактировать профиль', providerSetup:'Вход через этот сервис пока не подключён. Для активации нужны настройки приложения разработчика.', logoutTitle:'Выйти из аккаунта?', logoutText:'Ты действительно хочешь завершить текущий сеанс?', logoutAccept:'Выйти', cancel:'Отмена' },
+      en: { loginButton:'Sign in', openProfile:'Open profile', signOut:'Sign out', titleLogin:'Sign in to your account', titleRegister:'Create an account', subtitleLogin:'Sign in to download CubeVisuals Launcher.', subtitleRegister:'Create an account to access CubeVisuals downloads.', submitLogin:'Sign in', submitRegister:'Create account', switchLogin:'Sign in', switchRegister:'Create account', switchTextLogin:'No account yet?', switchTextRegister:'Already have an account?', email:'Email address', password:'Password', name:'Username (3–16 characters, Latin letters)', forgot:'Forgot password?', or:'or', google:'Continue with Google', yandex:'Continue with Yandex ID', vk:'Continue with VK ID', close:'Close', editPhoto:'Change photo', editProfile:'Edit profile', providerSetup:'Sign-in with this provider is not connected yet. Developer app credentials are required to enable it.', logoutTitle:'Sign out?', logoutText:'Do you really want to end this session?', logoutAccept:'Sign out', cancel:'Cancel' }
+    };
+    const authLang = () => 'ru';
+    const at = key => authText[authLang()][key] || key;
+    function applyAuthLanguage() {
+      $('authOpen').textContent = at('loginButton');
+      $('profileOpenPage').textContent = at('openProfile');
+      $('authSignOut').textContent = at('signOut');
+      $('accountSignOut').textContent = at('signOut');
+      $('authEmail').placeholder = at('email'); $('authPassword').placeholder = at('password'); $('authName').placeholder = at('name');
+      $('authForgot').textContent = at('forgot'); $('authSeparator').textContent = at('or');
+      $('authGoogle').querySelector('span').textContent = at('google');
+      $('authYandex').querySelector('span:last-child').textContent = at('yandex');
+      $('authVK').querySelector('span:last-child').textContent = at('vk');
+      $('authClose').setAttribute('aria-label', at('close')); $('accountAvatarEdit').setAttribute('aria-label', at('editPhoto')); $('accountAvatarEdit').title = at('editPhoto'); $('accountEditToggle').setAttribute('aria-label', at('editProfile')); $('accountEditToggle').title = at('editProfile');
+      $('logoutConfirmTitle').textContent = at('logoutTitle'); $('logoutConfirmText').textContent = at('logoutText');
+      $('logoutAccept').textContent = at('logoutAccept'); $('logoutCancel').textContent = at('cancel');
+      setMode(mode);
+    }
+    window.addEventListener('cubevisuals:language', applyAuthLanguage);
+
+    function setMode(nextMode) {
+      mode = nextMode;
+      const registering = mode === 'register';
+      $('authTitle').textContent = registering ? at('titleRegister') : at('titleLogin');
+      $('authSubtitle').textContent = registering ? at('subtitleRegister') : at('subtitleLogin');
+      $('authSubmit').textContent = registering ? at('submitRegister') : at('submitLogin');
+      nameInput.hidden = !registering;
+      nameInput.required = registering;
+      passwordInput.autocomplete = registering ? 'new-password' : 'current-password';
+      $('authForgot').hidden = registering;
+      $('authSwitchText').textContent = registering ? at('switchTextRegister') : at('switchTextLogin');
+      $('authSwitch').textContent = registering ? at('switchLogin') : at('switchRegister');
+      errorBox.textContent = '';
+    }
+
+    function friendlyError(error) {
+      const en = authLang() === 'en';
+      const messages = en ? {
+        'auth/invalid-email': 'Check the email address.',
+        'auth/user-not-found': 'No account was found with this email.',
+        'auth/wrong-password': 'Incorrect password.',
+        'auth/invalid-credential': 'Incorrect email or password.',
+        'auth/email-already-in-use': 'An account with this email already exists.',
+        'auth/weak-password': 'The password must contain at least 6 characters.',
+        'auth/popup-closed-by-user': 'The Google sign-in window was closed.',
+        'auth/popup-blocked': 'Your browser blocked the Google sign-in window.',
+        'auth/unauthorized-domain': 'This website domain is not authorized for sign-in yet.',
+        'auth/operation-not-allowed': 'This sign-in method is currently unavailable.',
+        'permission-denied': 'Could not save your profile. Check the profile access rules.'
+      } : {
+        'auth/invalid-email': 'Проверь адрес электронной почты.',
+        'auth/user-not-found': 'Аккаунт с такой почтой не найден.',
+        'auth/wrong-password': 'Неверный пароль.',
+        'auth/invalid-credential': 'Неверная почта или пароль.',
+        'auth/email-already-in-use': 'Аккаунт с такой почтой уже существует.',
+        'auth/weak-password': 'Пароль должен содержать не менее 6 символов.',
+        'auth/popup-closed-by-user': 'Окно Google было закрыто.',
+        'auth/popup-blocked': 'Браузер заблокировал окно входа Google.',
+        'auth/unauthorized-domain': 'Этот адрес сайта пока не разрешён для входа.',
+        'auth/operation-not-allowed': 'Этот способ входа сейчас недоступен.',
+        'permission-denied': 'Не удалось сохранить данные профиля. Проверь настройки доступа.'
+      };
+      return messages[error.code] || error.message || (en ? 'Sign-in failed. Please try again.' : 'Не удалось выполнить вход. Попробуй ещё раз.');
+    }
+
+    // Account data and nickname reservations are validated by the database access rules.
+    // profiles/{uid} + nicknames/{lowercase} + memberNumbers/{number}.
+    async function loadUserProfile(user) {
+      const profileRef = doc(db, 'profiles', user.uid);
+      const snapshot = await getDoc(profileRef);
+      return snapshot.exists() ? snapshot.data() : null;
+    }
+
+    function createMemberNumber() {
+      return Math.floor(100000 + Math.random() * 900000);
+    }
+
+    async function createUserProfile(user, username) {
+      const normalizedUsername = username.trim();
+      if (!/^[A-Za-z0-9_]{3,16}$/.test(normalizedUsername)) {
+        throw new Error('Никнейм должен содержать 3–16 символов: латинские буквы, цифры или _.');
+      }
+
+      // Все три документа создаются одним атомарным commit.
+      // Keep profile and account reservations in one atomic write.
+      let lastError;
+      for (let attempt = 0; attempt < 5; attempt++) {
+        const memberNumber = createMemberNumber();
+        const batch = writeBatch(db);
+        const profileRef = doc(db, 'profiles', user.uid);
+        const nicknameRef = doc(db, 'nicknames', normalizedUsername.toLowerCase());
+        const memberNumberRef = doc(db, 'memberNumbers', String(memberNumber));
+
+        batch.set(profileRef, {
+          uid: user.uid,
+          email: user.email || '',
+          username: normalizedUsername,
+          memberNumber,
+          createdAt: serverTimestamp()
+        });
+        batch.set(nicknameRef, {
+          uid: user.uid,
+          email: user.email || ''
+        });
+        batch.set(memberNumberRef, { uid: user.uid });
+
+        try {
+          await batch.commit();
+          return {
+            uid: user.uid,
+            email: user.email || '',
+            username: normalizedUsername,
+            memberNumber
+          };
+        } catch (error) {
+          lastError = error;
+          // Номер генерируется случайно; повторяем commit с новым номером,
+          // если он уже занят. При занятом никнейме все попытки завершатся отказом.
+          if (error.code !== 'permission-denied') throw error;
+        }
+      }
+      throw new Error(
+        'Не удалось создать профиль. Возможно, этот никнейм уже занят. ' +
+        'Аккаунт авторизации уже создан. Войди в него и выбери другой никнейм после исправления профиля.'
+      );
+    }
+
+    function renderProfile(user, profile = {}) {
+      const login = $('authOpen');
+      const wrap = $('profileWrap');
+      const trigger = $('profileTrigger');
+      if (!user) {
+        login.hidden = false;
+        wrap.hidden = true;
+        return;
+      }
+      login.hidden = true;
+      wrap.hidden = false;
+      const displayName = profile.username || user.displayName || user.email?.split('@')[0] || 'Игрок';
+      const photoURL = profile.avatarDataUrl || user.photoURL || '';
+      $('profileName').textContent = displayName;
+      $('profileEmail').textContent = user.email || '';
+      trigger.replaceChildren();
+      if (photoURL) {
+        const image = document.createElement('img');
+        image.src = photoURL;
+        image.alt = '';
+        trigger.append(image);
+        const profileImage = document.createElement('img');
+        profileImage.src = photoURL;
+        profileImage.alt = '';
+        $('profileInitials').replaceWith(profileImage);
+        profileImage.id = 'profileInitials';
+      } else {
+        trigger.textContent = displayName.slice(0, 2).toUpperCase();
+        const initials = $('profileInitials');
+        if (initials.tagName !== 'DIV') {
+          const div = document.createElement('div');
+          div.id = 'profileInitials'; div.className = 'profile-initials';
+          initials.replaceWith(div);
+        }
+        $('profileInitials').textContent = displayName.slice(0, 2).toUpperCase();
+      }
+    }
+
+
+    function renderAccountPage(user, profile = {}) {
+      if (!user) return;
+      const username = profile.username || user.displayName || user.email?.split('@')[0] || 'Игрок';
+      const avatar = profile.avatarDataUrl || user.photoURL || '';
+      $('accountDisplayName').textContent = username;
+      $('accountDisplayEmail').textContent = user.email || '';
+      $('accountUsername').value = username;
+      $('accountEmail').value = user.email || '';
+      $('accountBio').value = profile.bio || '';
+      $('accountBioView').textContent = profile.bio || (authLang() === 'en' ? 'Nothing here yet.' : 'Пока здесь ничего нет.');
+      $('accountEmailView').textContent = user.email || '';
+      $('accountView').hidden = false;
+      $('accountForm').hidden = true;
+      $('accountEditToggle').hidden = false;
+      $('accountMemberNumber').textContent = profile.memberNumber
+        ? (authLang() === 'en' ? 'MEMBER #' : 'УЧАСТНИК #') + profile.memberNumber
+        : 'CUBEVISUALS MEMBER';
+      const avatarBox = $('accountAvatar');
+      avatarBox.replaceChildren();
+      if (avatar) {
+        const image = document.createElement('img');
+        image.src = avatar;
+        image.alt = 'Аватар профиля';
+        avatarBox.append(image);
+      } else {
+        avatarBox.textContent = username.slice(0, 2).toUpperCase();
+      }
+      pendingAvatarDataUrl = undefined;
+      $('accountAvatarFile').value = '';
+      $('accountStatus').textContent = '';
+      $('accountStatus').className = 'account-status';
+    }
+
+    function setAccountStatus(message, type = '') {
+      const status = $('accountStatus');
+      status.textContent = message;
+      status.className = 'account-status' + (type ? ' ' + type : '');
+    }
+
+    async function imageFileToDataUrl(file) {
+      if (!file || !/^image\/(png|jpeg|webp)$/.test(file.type)) {
+        throw new Error('Выбери изображение PNG, JPG или WebP.');
+      }
+      if (file.size > 12 * 1024 * 1024) throw new Error('Исходное изображение слишком большое (максимум 12 МБ).');
+      const source = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => reject(new Error('Не удалось прочитать изображение.'));
+        reader.readAsDataURL(file);
+      });
+      const image = await new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = () => reject(new Error('Файл не является корректным изображением.'));
+        img.src = source;
+      });
+      const canvas = document.createElement('canvas');
+      const side = 512;
+      const scale = Math.min(side / image.width, side / image.height, 1);
+      const width = Math.max(1, Math.round(image.width * scale));
+      const height = Math.max(1, Math.round(image.height * scale));
+      canvas.width = width;
+      canvas.height = height;
+      const context = canvas.getContext('2d');
+      context.drawImage(image, 0, 0, width, height);
+      let result = canvas.toDataURL('image/webp', .82);
+      if (result.length > 470000) result = canvas.toDataURL('image/jpeg', .72);
+      if (result.length > 490000) throw new Error('Не удалось сжать изображение до допустимого размера. Выбери другое фото.');
+      return result;
+    }
+
+    async function saveAccountProfile(event) {
+      event.preventDefault();
+      if (!currentUser) { openModal(); return; }
+      const button = $('accountSave');
+      button.disabled = true;
+      setAccountStatus('Сохраняю изменения…');
+      const username = $('accountUsername').value.trim();
+      const bio = $('accountBio').value.trim();
+      const nextEmail = $('accountEmail').value.trim();
+      const previousEmail = currentUser.email || '';
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(nextEmail) || nextEmail.length > 254) {
+        setAccountStatus('Введи корректный адрес электронной почты.', 'error');
+        button.disabled = false;
+        return;
+      }
+      if (!/^[A-Za-z0-9_]{3,16}$/.test(username)) {
+        setAccountStatus('Никнейм должен содержать 3–16 символов: латиница, цифры и _.', 'error');
+        button.disabled = false;
+        return;
+      }
+      if (bio.length > 500) {
+        setAccountStatus('Описание не должно превышать 500 символов.', 'error');
+        button.disabled = false;
+        return;
+      }
+
+      const previousUsername = currentProfile?.username || currentUser.displayName || '';
+      const normalizedChanged = username.toLowerCase() !== previousUsername.toLowerCase();
+      const newNicknameRef = doc(db, 'nicknames', username.toLowerCase());
+      const profileRef = doc(db, 'profiles', currentUser.uid);
+      let reservationCreated = false;
+      try {
+        if (normalizedChanged) {
+          await setDoc(newNicknameRef, {
+            uid: currentUser.uid,
+            email: currentUser.email || ''
+          });
+          reservationCreated = true;
+        }
+
+        if (nextEmail.toLowerCase() !== previousEmail.toLowerCase()) {
+          await updateEmail(currentUser, nextEmail);
+          await currentUser.getIdToken(true);
+        }
+
+        const updates = { username, bio };
+        if (nextEmail.toLowerCase() !== previousEmail.toLowerCase()) updates.email = nextEmail;
+        if (pendingAvatarDataUrl !== undefined) updates.avatarDataUrl = pendingAvatarDataUrl;
+        await updateDoc(profileRef, updates);
+        const authProfileUpdates = { displayName: username };
+        if (pendingAvatarDataUrl === null) authProfileUpdates.photoURL = null;
+        await updateProfile(currentUser, authProfileUpdates);
+
+        if (normalizedChanged && previousUsername) {
+          try {
+            await deleteDoc(doc(db, 'nicknames', previousUsername.toLowerCase()));
+          } catch (cleanupError) {
+            console.warn('Old nickname reservation cleanup:', cleanupError);
+          }
+        }
+
+        currentProfile = { ...(currentProfile || {}), ...updates };
+        $('accountEmailView').textContent = currentUser.email || nextEmail;
+        renderProfile(currentUser, currentProfile);
+        renderAccountPage(currentUser, currentProfile);
+        setAccountStatus('Профиль успешно сохранён.', 'success');
+      } catch (error) {
+        console.error('CubeVisuals profile update:', error);
+        const code = error?.code || '';
+        if (reservationCreated && code !== 'permission-denied') {
+          try { await deleteDoc(newNicknameRef); } catch (_) {}
+        }
+        let message = error.message || 'Не удалось сохранить профиль.';
+        if (code === 'permission-denied') {
+          message = normalizedChanged
+            ? 'Не удалось изменить ник. Возможно, он уже занят.'
+            : 'Не удалось сохранить изменения. Проверь настройки доступа к профилю.';
+        } else if (code === 'already-exists') {
+          message = 'Этот никнейм уже занят. Выбери другой.';
+        }
+        setAccountStatus(message, 'error');
+      } finally {
+        button.disabled = false;
+      }
+    }
+
+    async function openAccountPage() {
+      if (!currentUser) { openModal(); return; }
+      $('profileMenu').hidden = true;
+      $('profileTrigger').setAttribute('aria-expanded', 'false');
+      if (!currentProfile) {
+        try { currentProfile = await loadUserProfile(currentUser) || {}; }
+        catch (error) { console.error('Profile reload:', error); currentProfile = {}; }
+      }
+      renderAccountPage(currentUser, currentProfile);
+      window.location.hash = '#profile';
+    }
+
+    async function openDownload(event) {
+      if (!currentUser) {
+        event?.preventDefault();
+        openModal();
+        return false;
+      }
+      return true;
+    }
+
+    document.querySelectorAll('a[href="#download"]').forEach(link => {
+      link.addEventListener('click', event => { if (!currentUser) openDownload(event); });
+    });
+
+    $('downloadLink').addEventListener('click', event => {
+      if (!currentUser) {
+        event.preventDefault();
+        openModal();
+      }
+    });
+    $('authOpen').addEventListener('click', openModal);
+    $('authClose').addEventListener('click', closeModal);
+    overlay.addEventListener('click', event => { if (event.target === overlay) closeModal(); });
+    document.addEventListener('keydown', event => { if (event.key === 'Escape' && !overlay.hidden) closeModal(); });
+    $('authSwitch').addEventListener('click', () => setMode(mode === 'login' ? 'register' : 'login'));
+    $('profileTrigger').addEventListener('click', () => {
+      const menu = $('profileMenu');
+      menu.hidden = !menu.hidden;
+      $('profileTrigger').setAttribute('aria-expanded', String(!menu.hidden));
+    });
+    document.addEventListener('click', event => {
+      if (!$('profileWrap').contains(event.target)) {
+        $('profileMenu').hidden = true;
+        $('profileTrigger').setAttribute('aria-expanded', 'false');
+      }
+    });
+    const logoutConfirm = $('logoutConfirm');
+    let pendingLogout = false;
+    const askLogout = () => { pendingLogout = true; $('profileMenu').hidden = true; $('profileTrigger').setAttribute('aria-expanded', 'false'); logoutConfirm.hidden = false; };
+    const closeLogoutConfirm = () => { pendingLogout = false; logoutConfirm.hidden = true; };
+    $('authSignOut').addEventListener('click', askLogout);
+    $('accountSignOut').addEventListener('click', askLogout);
+    $('logoutCancel').addEventListener('click', closeLogoutConfirm);
+    logoutConfirm.addEventListener('click', event => { if (event.target === logoutConfirm) closeLogoutConfirm(); });
+    $('logoutAccept').addEventListener('click', async () => {
+      if (!pendingLogout) return;
+      $('logoutAccept').disabled = true;
+      try { await signOut(auth); closeLogoutConfirm(); window.location.hash = '#home'; }
+      catch (error) { console.error(error); }
+      finally { $('logoutAccept').disabled = false; }
+    });
+    document.addEventListener('keydown', event => { if (event.key === 'Escape' && !logoutConfirm.hidden) closeLogoutConfirm(); });
+
+    $('profileOpenPage').addEventListener('click', openAccountPage);
+    $('accountEditToggle').addEventListener('click', () => {
+      $('accountView').hidden = true;
+      $('accountForm').hidden = false;
+      $('accountEditToggle').hidden = true;
+      $('accountStatus').textContent = '';
+      $('accountUsername').focus();
+    });
+    $('accountForm').addEventListener('submit', saveAccountProfile);
+    $('accountCancel').addEventListener('click', () => {
+      if (currentUser) renderAccountPage(currentUser, currentProfile || {});
+    });
+    const avatarModal = $('avatarModal');
+    const closeAvatarModal = () => { avatarModal.hidden = true; $('avatarStatus').textContent = ''; };
+    $('accountAvatarEdit').addEventListener('click', () => {
+      pendingAvatarDataUrl = undefined;
+      $('accountAvatarFile').value = '';
+      $('avatarModalSave').disabled = true;
+      $('avatarStatus').textContent = '';
+      avatarModal.hidden = false;
+    });
+    $('avatarModalCancel').addEventListener('click', closeAvatarModal);
+    avatarModal.addEventListener('click', event => { if (event.target === avatarModal) closeAvatarModal(); });
+    $('accountAvatarFile').addEventListener('change', async event => {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      try {
+        $('avatarStatus').textContent = 'Обрабатываю изображение…';
+        pendingAvatarDataUrl = await imageFileToDataUrl(file);
+        $('avatarModalSave').disabled = false;
+        $('avatarStatus').textContent = 'Фото готово к сохранению.';
+      } catch (error) {
+        pendingAvatarDataUrl = undefined;
+        $('avatarModalSave').disabled = true;
+        $('avatarStatus').textContent = error.message || 'Не удалось обработать фото.';
+      }
+    });
+    const avatarDropzone = $('avatarDropzone');
+    ['dragenter','dragover'].forEach(type => avatarDropzone.addEventListener(type, event => {
+      event.preventDefault(); avatarDropzone.classList.add('dragover');
+    }));
+    ['dragleave','drop'].forEach(type => avatarDropzone.addEventListener(type, event => {
+      event.preventDefault(); avatarDropzone.classList.remove('dragover');
+    }));
+    avatarDropzone.addEventListener('drop', event => {
+      const file = event.dataTransfer?.files?.[0];
+      if (!file) return;
+      const transfer = new DataTransfer(); transfer.items.add(file);
+      $('accountAvatarFile').files = transfer.files;
+      $('accountAvatarFile').dispatchEvent(new Event('change', { bubbles:true }));
+    });
+    $('avatarModalSave').addEventListener('click', async () => {
+      if (pendingAvatarDataUrl === undefined || !currentUser) return;
+      $('avatarModalSave').disabled = true;
+      try {
+        await updateDoc(doc(db, 'profiles', currentUser.uid), { avatarDataUrl: pendingAvatarDataUrl });
+        currentProfile = { ...(currentProfile || {}), avatarDataUrl: pendingAvatarDataUrl };
+        renderProfile(currentUser, currentProfile);
+        renderAccountPage(currentUser, currentProfile);
+        closeAvatarModal();
+      } catch (error) {
+        console.error('Avatar update:', error);
+        $('avatarStatus').textContent = error?.code === 'permission-denied'
+          ? 'Не удалось сохранить фото. Проверь настройки доступа профиля.'
+          : (error.message || 'Не удалось сохранить фото.');
+        $('avatarModalSave').disabled = false;
+      }
+    });
+    $('accountRemoveAvatar').addEventListener('click', async () => {
+      if (!currentUser) return;
+      $('avatarStatus').textContent = 'Удаляю фото…';
+      try {
+        await updateDoc(doc(db, 'profiles', currentUser.uid), { avatarDataUrl: null });
+        await updateProfile(currentUser, { photoURL: null });
+        currentProfile = { ...(currentProfile || {}), avatarDataUrl: null };
+        renderProfile(currentUser, currentProfile);
+        renderAccountPage(currentUser, currentProfile);
+        closeAvatarModal();
+      } catch (error) {
+        $('avatarStatus').textContent = error.message || 'Не удалось удалить фото.';
+      }
+    });
+
+    $('authForgot').addEventListener('click', async () => {
+      const email = emailInput.value.trim();
+      if (!email) { errorBox.textContent = authLang() === 'en' ? 'Enter your email address first.' : 'Сначала введи свою почту.'; return; }
+      try {
+        await sendPasswordResetEmail(auth, email);
+        errorBox.style.color = 'var(--lime)';
+        errorBox.textContent = authLang() === 'en' ? 'Password reset email sent.' : 'Письмо для сброса пароля отправлено.';
+      } catch (error) {
+        errorBox.style.color = '';
+        errorBox.textContent = friendlyError(error);
+      }
+    });
+
+    $('authYandex').addEventListener('click', () => { errorBox.textContent = at('providerSetup'); });
+    $('authVK').addEventListener('click', () => { errorBox.textContent = at('providerSetup'); });
+
+    $('authGoogle').addEventListener('click', async () => {
+      const button = $('authGoogle');
+      button.disabled = true;
+      errorBox.textContent = '';
+      try {
+        await signInWithPopup(auth, googleProvider);
+        // Google sign-in is handled by the account provider.
+        // Профиль CubeVisuals с ником и номером участника создаётся отдельно,
+        // когда пользователь проходит регистрацию с никнеймом.
+        closeModal();
+      } catch (error) { errorBox.textContent = friendlyError(error); }
+      finally { button.disabled = false; }
+    });
+
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      const button = $('authSubmit');
+      button.disabled = true;
+      errorBox.textContent = '';
+      try {
+        let result;
+        if (mode === 'register') {
+          const username = nameInput.value.trim();
+          if (!/^[A-Za-z0-9_]{3,16}$/.test(username)) {
+            throw new Error(authLang() === 'en' ? 'Username must be 3–16 characters and use only Latin letters, numbers, and underscores.' : 'Никнейм: 3–16 символов, только латинские буквы, цифры и _.');
+          }
+          result = await createUserWithEmailAndPassword(auth, emailInput.value.trim(), passwordInput.value);
+          await updateProfile(result.user, { displayName: username });
+          await createUserProfile(result.user, username);
+        } else {
+          result = await signInWithEmailAndPassword(auth, emailInput.value.trim(), passwordInput.value);
+        }
+        closeModal();
+        form.reset();
+        setMode('login');
+      } catch (error) { errorBox.textContent = friendlyError(error); }
+      finally { button.disabled = false; }
+    });
+
+    onAuthStateChanged(auth, async user => {
+      currentUser = user;
+      const download = $('downloadLink');
+      if (user) {
+        download.classList.remove('is-locked');
+        download.removeAttribute('aria-disabled');
+        try {
+          const profile = await loadUserProfile(user);
+          currentProfile = profile || {};
+          renderProfile(user, currentProfile);
+          if (! $('profilePage').hidden) renderAccountPage(user, currentProfile);
+        } catch (error) {
+          console.error('CubeVisuals profile read:', error);
+          currentProfile = {};
+          renderProfile(user);
+          if (! $('profilePage').hidden) renderAccountPage(user, currentProfile);
+        }
+      } else {
+        download.classList.add('is-locked');
+        download.setAttribute('aria-disabled', 'true');
+        currentProfile = null;
+        renderProfile(null);
+        if (window.location.hash === '#profile') window.location.hash = '#home';
+      }
+    });
+
+    setMode('login');
+    applyAuthLanguage();
+    window.CubeVisualsAuth = {
+      open: openModal,
+      openProfile: openAccountPage,
+      get currentUser() { return currentUser; }
+    };
   </script>
 
 </body>
