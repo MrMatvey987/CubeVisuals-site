@@ -1625,6 +1625,22 @@
       .feature-card::after, .launcher-card::after, .requirements-card::after, .download-step::after, .trust-item::after { display: none; }
     }
 
+    /* HEADER CLEANUP + APPLE-STYLE SPRING BUTTONS */
+    .nav-shell { border: 1px solid rgba(226,241,220,.13) !important; outline: 0 !important; overflow: visible; clip-path: none !important; filter: none !important; }
+    .nav-shell::before, .nav-shell::after { content: none !important; display: none !important; }
+    .nav-links, .nav-links * { outline: 0; box-shadow: none; }
+    .nav-links { display: flex !important; border: 0 !important; border-radius: 0 !important; background: transparent !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+    .nav-links a { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; border: 0 !important; border-radius: 999px !important; background: transparent !important; box-shadow: none !important; outline: none !important; overflow: visible; transform: none; }
+    .nav-links a:hover, .nav-links a:focus-visible { background: rgba(255,255,255,.085) !important; box-shadow: none !important; outline: none !important; }
+    .brand { min-width: 44px; width: 44px; height: 44px; }
+    .brand-mark { display: block; width: 44px; height: 44px; flex: 0 0 44px; border: 0; border-radius: 14px; box-shadow: 0 5px 18px rgba(0,0,0,.28); }
+    .button { position: relative; isolation: isolate; overflow: hidden; touch-action: none; user-select: none; -webkit-tap-highlight-color: transparent; box-shadow: inset 0 .5px rgba(255,255,255,.55), inset 0 -.5px rgba(0,0,0,.10); will-change: translate, scale; }
+    .button::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; background: radial-gradient(circle at var(--button-x, 50%) var(--button-y, 50%), rgba(255,255,255,var(--button-light, 0)), transparent 145px); }
+    .button-primary { background: linear-gradient(105deg, #c8f477 0%, #a9e85d 48%, #f6aa69 100%); box-shadow: inset 0 .5px #f4ffd8, inset 0 -.5px #b5d77b, 0 9px 28px rgba(169,232,93,.19); }
+    .button-secondary { box-shadow: inset 0 .5px rgba(255,255,255,.30), inset 0 -.5px rgba(0,0,0,.15); }
+    .button:focus-visible { outline: 2px solid var(--lime); outline-offset: 4px; }
+    @media (prefers-reduced-motion: reduce) { .button { will-change: auto; } }
+
     /* LIQUID GLASS — millkivey/liquid-glass */
     .nav-shell[data-glass] { --glass-bezel: 24; --glass-depth: 28; --glass-blur: 2; --glass-rainbow: .22; --glass-shine: .3; --glass-glow: .08; --glass-shade: .12; }
     [data-glass="panel"] { --glass-bezel: 16; --glass-depth: 20; --glass-blur: 3; --glass-rainbow: .16; --glass-shine: .24; --glass-shade: .12; }
@@ -2078,13 +2094,17 @@ body.light-theme .footer-main{color:#172019}
     </div>
   </section>
   <header class="site-header">
-    <nav class="nav-shell" data-glass="panel" data-i18n-aria="navAria" aria-label="Главная навигация">
+    <nav class="nav-shell" data-i18n-aria="navAria" aria-label="Главная навигация">
       <a class="brand" href="#home" data-i18n-aria="brandAria" aria-label="CubeVisuals — на главную">
-        <img src="assets/images/logo.png" alt="CubeVisuals" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
-        <span class="brand-fallback" aria-hidden="true">CV</span>
+        <svg class="brand-mark" viewBox="0 0 64 64" role="img" aria-label="CubeVisuals">
+          <defs><linearGradient id="cv-mark-gradient" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse"><stop stop-color="#c8f477"/><stop offset=".52" stop-color="#a9e85d"/><stop offset="1" stop-color="#ff914d"/></linearGradient></defs>
+          <rect x="2" y="2" width="60" height="60" rx="19" fill="#121912" stroke="rgba(255,255,255,.16)"/>
+          <path d="M35.8 17.5c-3.1-2.1-6.4-3.1-10.1-3.1-10.1 0-17.2 7.3-17.2 17.7 0 10.2 7.1 17.5 17.2 17.5 3.8 0 7.2-1.1 10.3-3.3l-4.1-6.1c-1.8 1.3-3.8 2-6 2-5.7 0-9.3-4.1-9.3-10.1 0-6.1 3.6-10.2 9.3-10.2 2.2 0 4.1.6 5.9 1.9z" fill="url(#cv-mark-gradient)"/>
+          <path d="m34.1 15.4 8.2 25.1 8.1-25.1h8.2L46.1 49h-7.6L25.9 15.4z" fill="url(#cv-mark-gradient)"/>
+        </svg>
       </a>
 
-      <div class="nav-links" id="navLinks" data-glass="tabs">
+      <div class="nav-links" id="navLinks">
         <a href="#home" data-i18n="nav.home">Главная</a>
         <a href="#client" data-i18n="nav.client">Клиент</a>
         <a href="#features" data-i18n="nav.features">Возможности</a>
@@ -2594,6 +2614,52 @@ body.light-theme .footer-main{color:#172019}
   </main>
 
   <script src="https://cdn.jsdelivr.net/gh/millkivey/liquid-glass@1/dist/liquid-glass.min.js"></script>
+
+  <script>
+    // Apple-like pointer light and spring response for the site's pill buttons.
+    (() => {
+      const buttons = document.querySelectorAll('.button');
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      buttons.forEach(button => {
+        let pointer = null, raf = 0, last = 0;
+        const spring = () => ({ value: 0, target: 0, velocity: 0 });
+        const press = spring(), x = spring(), y = spring();
+        const tick = state => { state.velocity += (state.target - state.value) * .005 - state.velocity * .06; state.value += state.velocity; };
+        const animate = now => {
+          for (; last < now; last += 4) [press, x, y].forEach(tick);
+          const width = Math.max(button.offsetWidth, 1), grow = 1 + press.value * 20 / width;
+          const long = 1 + (Math.abs(x.value) - Math.abs(y.value)) * 1.2 / width;
+          button.style.translate = `${x.value}px ${y.value}px`;
+          button.style.scale = `${grow * long} ${grow / long}`;
+          button.style.setProperty('--button-light', String(press.value * .25));
+          if (pointer || Math.abs(press.value) > .001 || Math.abs(x.value) > .01 || Math.abs(y.value) > .01 || Math.abs(press.velocity) > .001 || Math.abs(x.velocity) > .01 || Math.abs(y.velocity) > .01) raf = requestAnimationFrame(animate);
+          else { button.style.translate = ''; button.style.scale = ''; button.style.setProperty('--button-light', '0'); raf = 0; }
+        };
+        const start = event => {
+          if (event.pointerType === 'mouse' && event.button !== 0) return;
+          pointer = { id: event.pointerId, x: event.clientX, y: event.clientY };
+          try { button.setPointerCapture(event.pointerId); } catch (_) {}
+          press.target = 1;
+          if (!raf) { last = performance.now(); raf = requestAnimationFrame(animate); }
+        };
+        const move = event => {
+          button.style.setProperty('--button-x', event.offsetX + 'px'); button.style.setProperty('--button-y', event.offsetY + 'px');
+          if (!pointer || pointer.id !== event.pointerId) return;
+          x.target = 8 * Math.tanh((event.clientX - pointer.x) / 90); y.target = 8 * Math.tanh((event.clientY - pointer.y) / 90);
+          if (!raf) { last = performance.now(); raf = requestAnimationFrame(animate); }
+        };
+        const end = event => {
+          if (pointer && event.pointerId !== undefined && pointer.id !== event.pointerId) return;
+          pointer = null; press.target = x.target = y.target = 0;
+          if (!raf) { last = performance.now(); raf = requestAnimationFrame(animate); }
+        };
+        button.addEventListener('pointerdown', start); button.addEventListener('pointermove', move);
+        button.addEventListener('pointerup', end); button.addEventListener('pointercancel', end);
+        button.addEventListener('lostpointercapture', end);
+        button.addEventListener('pointerleave', () => { if (!pointer) button.style.setProperty('--button-light', '0'); });
+      });
+    })();
+  </script>
 
   <script>
     (() => {
