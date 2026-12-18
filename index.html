@@ -2342,40 +2342,54 @@ body.light-theme .footer-main{color:#172019}
     }
 
 
-    /* CUSTOM CUBEVISUALS SCROLLBAR */
+    /* SINGLE CLEAN VIEWPORT SCROLLBAR */
     html {
       scrollbar-width: thin;
-      scrollbar-color: #a9d968 #101410;
-    }
-    body {
+      scrollbar-color: #b7ee62 transparent;
+      overflow-y: auto;
       scrollbar-gutter: stable;
     }
-    ::-webkit-scrollbar {
-      width: 11px;
-      height: 11px;
+    body {
+      overflow-y: visible;
+      scrollbar-gutter: auto;
     }
-    ::-webkit-scrollbar-track {
-      background: #0c100d;
-      border-left: 1px solid rgba(255,255,255,.035);
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+      background: transparent;
+    }
+    ::-webkit-scrollbar-track,
+    ::-webkit-scrollbar-track-piece,
+    ::-webkit-scrollbar-corner {
+      background: transparent;
+      border: 0;
+      box-shadow: none;
     }
     ::-webkit-scrollbar-thumb {
-      min-height: 48px;
-      border: 3px solid #0c100d;
+      min-height: 42px;
+      border: 0;
       border-radius: 999px;
-      background: linear-gradient(180deg, #c2ef75 0%, #a6df62 48%, #ff9858 100%);
-      background-clip: padding-box;
-      box-shadow: inset 0 0 0 1px rgba(255,255,255,.14);
+      background: linear-gradient(180deg, #ff9858 0%, #ffb36c 30%, #b7ee62 72%, #ff9858 100%);
+      box-shadow: 0 0 8px rgba(183,238,98,.18);
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: linear-gradient(180deg, #dcff9b 0%, #b8ef70 48%, #ffad73 100%);
-      background-clip: padding-box;
+      background: linear-gradient(180deg, #ffb274 0%, #ffd08a 30%, #c9ff7c 72%, #ffad6e 100%);
     }
-    ::-webkit-scrollbar-corner { background: #0c100d; }
+    ::-webkit-scrollbar-button,
+    ::-webkit-scrollbar-button:single-button,
+    ::-webkit-scrollbar-button:vertical:decrement,
+    ::-webkit-scrollbar-button:vertical:increment,
+    ::-webkit-scrollbar-button:horizontal:decrement,
+    ::-webkit-scrollbar-button:horizontal:increment {
+      display: none !important;
+      width: 0 !important;
+      height: 0 !important;
+      background: transparent !important;
+      border: 0 !important;
+    }
     @media (max-width: 600px) {
       ::-webkit-scrollbar { width: 6px; height: 6px; }
-      ::-webkit-scrollbar-thumb { border-width: 1px; }
     }
-
 
     /* Final visual consistency pass */
     .feature-icon svg { width: 23px; height: 23px; overflow: visible; transition: transform .45s cubic-bezier(.16,1,.3,1); }
@@ -2418,21 +2432,42 @@ body.light-theme .footer-main{color:#172019}
     @media(max-width:900px) { .build-feature-grid { grid-template-columns:1fr 1fr; } .build-feature-card:last-child { grid-column:1/-1; } }
     @media(max-width:640px) { .build-feature-grid,.build-flow-steps { grid-template-columns:1fr; } .build-feature-card:last-child { grid-column:auto; } .build-flow { padding:22px; } .build-flow>.button { width:100%; justify-content:center; } }
 
-    /* SCROLL REVEAL REFINEMENT */
-    .home-page .reveal:not(.is-visible), .download-page .reveal:not(.is-visible) { opacity:0; filter:blur(9px); transform:translate3d(0,42px,0) scale(.975); }
-    .home-page .reveal.is-visible, .download-page .reveal.is-visible { opacity:1; filter:blur(0); transform:translate3d(0,0,0) scale(1); }
-    .home-page .reveal-delay-1 { transition-delay:.11s; }
-    .home-page .reveal-delay-2 { transition-delay:.2s; }
-    .home-page .reveal-delay-3 { transition-delay:.29s; }
-    @media(prefers-reduced-motion:reduce) {
-      .home-page .reveal:not(.is-visible), .download-page .reveal:not(.is-visible) { opacity:1; filter:none; transform:none; }
-      .build-feature-card,.build-flow-step { transition:none; }
+    /* RELIABLE SCROLL REVEALS */
+    .home-page .reveal,
+    .download-page .reveal {
+      transition:
+        opacity .78s cubic-bezier(.2,.7,.2,1),
+        transform .78s cubic-bezier(.16,1,.3,1),
+        filter .78s cubic-bezier(.16,1,.3,1);
+      will-change: auto;
     }
-
-    /* ORANGE + GREEN SCROLLBAR */
-    html { scrollbar-color:#ff9858 #101410; }
-    ::-webkit-scrollbar-thumb { background:linear-gradient(180deg,#ff9858 0%,#ffb36c 24%,#b7ee62 58%,#8fce4e 78%,#ff9858 100%); background-clip:padding-box; box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),0 0 9px rgba(183,238,98,.12); }
-    ::-webkit-scrollbar-thumb:hover { background:linear-gradient(180deg,#ffb274 0%,#ffd08a 22%,#c9ff7c 58%,#a6e85d 78%,#ffad6e 100%); background-clip:padding-box; }
+    html.reveal-ready .home-page .reveal:not(.is-visible),
+    html.reveal-ready .download-page .reveal:not(.is-visible) {
+      opacity: 0;
+      filter: blur(7px);
+      transform: translate3d(0,32px,0) scale(.985);
+      will-change: opacity, transform, filter;
+    }
+    .home-page .reveal.is-visible,
+    .download-page .reveal.is-visible {
+      opacity: 1;
+      filter: blur(0);
+      transform: translate3d(0,0,0) scale(1);
+      will-change: auto;
+    }
+    .home-page .reveal-delay-1 { transition-delay: .10s; }
+    .home-page .reveal-delay-2 { transition-delay: .19s; }
+    .home-page .reveal-delay-3 { transition-delay: .28s; }
+    @media (prefers-reduced-motion: reduce) {
+      html.reveal-ready .home-page .reveal:not(.is-visible),
+      html.reveal-ready .download-page .reveal:not(.is-visible) {
+        opacity: 1;
+        filter: none;
+        transform: none;
+      }
+      .home-page .reveal,
+      .download-page .reveal { transition: none; }
+    }
 
   </style>
 </head>
@@ -2463,7 +2498,6 @@ body.light-theme .footer-main{color:#172019}
         <a href="#client" data-i18n="nav.client">Клиент</a>
         <a href="#features" data-i18n="nav.features">Возможности</a>
         <a href="#launcher" data-i18n="nav.launcher">Лаунчер</a>
-        <a href="#builds" data-i18n="nav.builds">Сборки</a>
         <a href="#comparison" data-i18n="nav.comparison">Сравнение</a>
         <a href="#faq" data-i18n="nav.faq">Вопросы</a>
       </div>
@@ -2680,48 +2714,6 @@ body.light-theme .footer-main{color:#172019}
     </section>
 
 
-    <section class="section build-section" id="builds">
-      <div class="container">
-        <div class="section-heading reveal">
-          <span class="eyebrow" data-i18n="builds.eyebrow">Твоя игра — твои правила</span>
-          <h2><span data-i18n="builds.titleStart">От быстрого запуска</span> <span class="gradient-text" data-i18n="builds.titleAccent">до своей сборки.</span></h2>
-          <p class="section-description" data-i18n="builds.desc">Выбирай подходящую версию Minecraft, подключай нужные модификации и настраивай отдельное игровое окружение. CubeVisuals помогает держать подготовку к игре в одном понятном процессе.</p>
-        </div>
-        <div class="build-feature-grid">
-          <article class="build-feature-card glass reveal" data-glass="panel">
-            <div class="build-card-top"><span class="build-index">01</span><span class="build-card-tag" data-i18n="builds.tagLaunch">Запуск</span></div>
-            <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7 4.5h10A2.5 2.5 0 0 1 19.5 7v10a2.5 2.5 0 0 1-2.5 2.5H7A2.5 2.5 0 0 1 4.5 17V7A2.5 2.5 0 0 1 7 4.5Z" stroke="currentColor" stroke-width="1.6"/><path d="m10 8 6 4-6 4V8Z" fill="currentColor"/></svg></div>
-            <h3 data-i18n="builds.launchTitle">Запускай Minecraft без лишних шагов</h3>
-            <p data-i18n="builds.launchDesc">Выбери доступную версию игры, проверь загрузчик и параметры запуска. Основные настройки собраны в лаунчере, поэтому не приходится каждый раз искать нужные файлы и переключаться между окнами.</p>
-            <ul class="build-detail-list"><li data-i18n="builds.launchPoint1">Выбор версии Minecraft и Fabric</li><li data-i18n="builds.launchPoint2">Настройки запуска и игрового окружения</li><li data-i18n="builds.launchPoint3">Отдельная папка для файлов установки</li></ul>
-          </article>
-          <article class="build-feature-card glass reveal reveal-delay-1" data-glass="panel">
-            <div class="build-card-top"><span class="build-index">02</span><span class="build-card-tag build-card-tag-accent" data-i18n="builds.tagBuild">Сборки</span></div>
-            <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 6.5 12 2l8 4.5v11L12 22l-8-4.5v-11Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m4.5 6.8 7.5 4.3 7.5-4.3M12 11.1V21" stroke="currentColor" stroke-width="1.5"/><path d="M8 4.2 16 9" stroke="currentColor" stroke-width="1.5"/></svg></div>
-            <h3 data-i18n="builds.customTitle">Создавай собственные сборки</h3>
-            <p data-i18n="builds.customDesc">Подбирай модификации под свой стиль игры: производительность, строительство, приключения или визуальные улучшения. Используй каталоги Modrinth и CurseForge, следи за совместимостью версий и не смешивай разные игровые наборы.</p>
-            <ul class="build-detail-list"><li data-i18n="builds.customPoint1">Поиск модификаций через Modrinth и CurseForge</li><li data-i18n="builds.customPoint2">Подбор модов под версию Minecraft и загрузчик</li><li data-i18n="builds.customPoint3">Возможность держать разные установки отдельно</li></ul>
-          </article>
-          <article class="build-feature-card glass reveal reveal-delay-2" data-glass="panel">
-            <div class="build-card-top"><span class="build-index">03</span><span class="build-card-tag" data-i18n="builds.tagControl">Порядок</span></div>
-            <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="4" width="17" height="16" rx="3" stroke="currentColor" stroke-width="1.6"/><path d="M8 8h8M8 12h5M8 16h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="m16 14 1.5 1.5L20 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-            <h3 data-i18n="builds.organizeTitle">Разделяй игровые профили</h3>
-            <p data-i18n="builds.organizeDesc">Для разных задач удобно использовать отдельные установки: например, чистую игру для серверов, набор модов для выживания и экспериментальную конфигурацию. Так проще поддерживать порядок и находить нужные файлы.</p>
-            <ul class="build-detail-list"><li data-i18n="builds.organizePoint1">Разные версии и наборы модификаций</li><li data-i18n="builds.organizePoint2">Меньше конфликтов между игровыми файлами</li><li data-i18n="builds.organizePoint3">Понятная структура установок</li></ul>
-          </article>
-        </div>
-        <div class="build-flow glass reveal" data-glass="panel">
-          <div class="build-flow-heading"><span class="eyebrow" data-i18n="builds.flowEyebrow">Простой порядок действий</span><h3 data-i18n="builds.flowTitle">Подготовь игру в три этапа</h3></div>
-          <div class="build-flow-steps">
-            <div class="build-flow-step"><span>01</span><strong data-i18n="builds.step1Title">Выбери версию</strong><p data-i18n="builds.step1Desc">Определи версию Minecraft и подходящий загрузчик.</p></div>
-            <div class="build-flow-step"><span>02</span><strong data-i18n="builds.step2Title">Подбери моды</strong><p data-i18n="builds.step2Desc">Найди нужные дополнения и проверь их совместимость.</p></div>
-            <div class="build-flow-step"><span>03</span><strong data-i18n="builds.step3Title">Установи и играй</strong><p data-i18n="builds.step3Desc">Подготовь игровую папку и запускай выбранную конфигурацию.</p></div>
-          </div>
-          <a class="button button-primary" data-glass="button" href="#download"><span data-i18n="builds.cta">Перейти к загрузке</span><span aria-hidden="true">↗</span></a>
-        </div>
-      </div>
-    </section>
-
     <section class="section" id="comparison">
       <div class="container">
         <div class="section-heading reveal">
@@ -2841,15 +2833,7 @@ body.light-theme .footer-main{color:#172019}
               </div>
             </div>
           </article>
-          <article class="faq-item glass reveal reveal-delay-1" data-glass="panel">
-            <button class="faq-question" type="button" aria-expanded="false">
-              <span data-i18n="faq.q8">Можно ли создать собственную сборку модов?</span>
-              <span class="faq-plus">+</span>
-            </button>
-            <div class="faq-answer"><div class="faq-answer-inner">
-              <p data-i18n="faq.a8">В лаунчере предусмотрена работа с модификациями и каталогами Modrinth и CurseForge. Доступные действия зависят от версии приложения. Для стабильной сборки подбирай моды под одну версию Minecraft и совместимый загрузчик Fabric.</p>
-            </div></div>
-          </article>
+
 
         </div>
             </div>
@@ -3092,7 +3076,6 @@ body.light-theme .footer-main{color:#172019}
           'nav.client': 'Клиент',
           'nav.features': 'Возможности',
           'nav.launcher': 'Лаунчер',
-          'nav.builds': 'Сборки',
           'nav.comparison': 'Сравнение',
           'nav.faq': 'Вопросы',
           'nav.download': 'Скачать',
@@ -3119,7 +3102,7 @@ body.light-theme .footer-main{color:#172019}
           'features.eyebrow': 'Возможности',
           'features.titleStart': 'Всё важное —',
           'features.titleAccent': 'под рукой.',
-          'features.desc': 'Основные элементы клиента собраны в единой системе и оформлены в одном стиле.',
+          'features.desc': 'Визуальный клиент CubeVisuals объединяет интерфейс, персонализацию и игровые инструменты. Основные возможности и настройки собраны в одном понятном меню.',
           'features.f1Title': 'Собственный интерфейс',
           'features.f1Desc': 'Цельное меню с разделами, настройками и аккуратными визуальными деталями.',
           'features.f2Title': 'Настройка стиля',
@@ -3152,37 +3135,6 @@ body.light-theme .footer-main{color:#172019}
           'launcher.b2': 'Музыкальный мини-плеер и регулировка громкости',
           'launcher.b3': 'Дополнительные настройки приложения',
 
-          'builds.eyebrow': 'Твоя игра — твои правила',
-          'builds.titleStart': 'От быстрого запуска',
-          'builds.titleAccent': 'до своей сборки.',
-          'builds.desc': 'Выбирай подходящую версию Minecraft, подключай нужные модификации и настраивай отдельное игровое окружение. CubeVisuals помогает держать подготовку к игре в одном понятном процессе.',
-          'builds.tagLaunch': 'Запуск',
-          'builds.launchTitle': 'Запускай Minecraft без лишних шагов',
-          'builds.launchDesc': 'Выбери доступную версию игры, проверь загрузчик и параметры запуска. Основные настройки собраны в лаунчере, поэтому не приходится каждый раз искать нужные файлы и переключаться между окнами.',
-          'builds.launchPoint1': 'Выбор версии Minecraft и Fabric',
-          'builds.launchPoint2': 'Настройки запуска и игрового окружения',
-          'builds.launchPoint3': 'Отдельная папка для файлов установки',
-          'builds.tagBuild': 'Сборки',
-          'builds.customTitle': 'Создавай собственные сборки',
-          'builds.customDesc': 'Подбирай модификации под свой стиль игры: производительность, строительство, приключения или визуальные улучшения. Используй каталоги Modrinth и CurseForge, следи за совместимостью версий и не смешивай разные игровые наборы.',
-          'builds.customPoint1': 'Поиск модификаций через Modrinth и CurseForge',
-          'builds.customPoint2': 'Подбор модов под версию Minecraft и загрузчик',
-          'builds.customPoint3': 'Возможность держать разные установки отдельно',
-          'builds.tagControl': 'Порядок',
-          'builds.organizeTitle': 'Разделяй игровые профили',
-          'builds.organizeDesc': 'Для разных задач удобно использовать отдельные установки: например, чистую игру для серверов, набор модов для выживания и экспериментальную конфигурацию. Так проще поддерживать порядок и находить нужные файлы.',
-          'builds.organizePoint1': 'Разные версии и наборы модификаций',
-          'builds.organizePoint2': 'Меньше конфликтов между игровыми файлами',
-          'builds.organizePoint3': 'Понятная структура установок',
-          'builds.flowEyebrow': 'Простой порядок действий',
-          'builds.flowTitle': 'Подготовь игру в три этапа',
-          'builds.step1Title': 'Выбери версию',
-          'builds.step1Desc': 'Определи версию Minecraft и подходящий загрузчик.',
-          'builds.step2Title': 'Подбери моды',
-          'builds.step2Desc': 'Найди нужные дополнения и проверь их совместимость.',
-          'builds.step3Title': 'Установи и играй',
-          'builds.step3Desc': 'Подготовь игровую папку и запускай выбранную конфигурацию.',
-          'builds.cta': 'Перейти к загрузке',
           'comparison.eyebrow': 'Визуальное сравнение',
           'comparison.titleStart': 'Сравни',
           'comparison.titleAccent': 'сам.',
@@ -3291,7 +3243,6 @@ body.light-theme .footer-main{color:#172019}
           'nav.client': 'Client',
           'nav.features': 'Features',
           'nav.launcher': 'Launcher',
-          'nav.builds': 'Modpacks',
           'nav.comparison': 'Comparison',
           'nav.faq': 'FAQ',
           'nav.download': 'Download',
@@ -3351,37 +3302,6 @@ body.light-theme .footer-main{color:#172019}
           'launcher.b2': 'Mini music player and volume control',
           'launcher.b3': 'Additional application settings',
 
-          'builds.eyebrow': 'Your game, your rules',
-          'builds.titleStart': 'From a quick launch',
-          'builds.titleAccent': 'to your own setup.',
-          'builds.desc': 'Choose a Minecraft version, add the mods you need, and keep a separate game environment. CubeVisuals brings the preparation process together in one clear workflow.',
-          'builds.tagLaunch': 'Launch',
-          'builds.launchTitle': 'Start Minecraft with fewer steps',
-          'builds.launchDesc': 'Choose an available game version, check the loader and launch options. Key settings are gathered in the launcher, so you do not have to hunt for files or jump between windows every time.',
-          'builds.launchPoint1': 'Minecraft version and Fabric selection',
-          'builds.launchPoint2': 'Launch and game environment settings',
-          'builds.launchPoint3': 'A separate folder for installation files',
-          'builds.tagBuild': 'Modpacks',
-          'builds.customTitle': 'Create your own modded setup',
-          'builds.customDesc': 'Choose mods for the way you play: performance, building, exploration, or visual upgrades. Browse Modrinth and CurseForge, check version compatibility, and keep different game setups from getting mixed together.',
-          'builds.customPoint1': 'Find mods through Modrinth and CurseForge',
-          'builds.customPoint2': 'Match mods to your Minecraft version and loader',
-          'builds.customPoint3': 'Keep separate game installations',
-          'builds.tagControl': 'Organization',
-          'builds.organizeTitle': 'Keep game profiles separate',
-          'builds.organizeDesc': 'Use separate installations for different purposes: a clean game for servers, a modded survival setup, or an experimental configuration. It is easier to stay organized and find the files you need.',
-          'builds.organizePoint1': 'Different versions and mod collections',
-          'builds.organizePoint2': 'Fewer conflicts between game files',
-          'builds.organizePoint3': 'A clear installation structure',
-          'builds.flowEyebrow': 'A straightforward workflow',
-          'builds.flowTitle': 'Get your game ready in three steps',
-          'builds.step1Title': 'Choose a version',
-          'builds.step1Desc': 'Select your Minecraft version and the right loader.',
-          'builds.step2Title': 'Pick your mods',
-          'builds.step2Desc': 'Find the additions you need and check compatibility.',
-          'builds.step3Title': 'Install and play',
-          'builds.step3Desc': 'Prepare the game folder and launch your chosen setup.',
-          'builds.cta': 'Go to downloads',
           'comparison.eyebrow': 'Visual Comparison',
           'comparison.titleStart': 'Compare',
           'comparison.titleAccent': 'yourself.',
@@ -3634,25 +3554,24 @@ body.light-theme .footer-main{color:#172019}
       });
 
       // SCROLL REVEAL
+      const revealItems = $$('.home-page .reveal');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      const revealItems = $$('.home-page .reveal:not(.is-visible)');
-
-      if ('IntersectionObserver' in window &&
-          !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-
-        const observer = new IntersectionObserver((entries, currentObserver) => {
+      if ('IntersectionObserver' in window && !reducedMotion) {
+        const revealObserver = new IntersectionObserver((entries, observer) => {
           entries.forEach(entry => {
             if (entry.isIntersecting) {
               entry.target.classList.add('is-visible');
-              currentObserver.unobserve(entry.target);
+              observer.unobserve(entry.target);
             }
           });
         }, {
-          threshold: 0.10,
-          rootMargin: '0px 0px -35px 0px'
+          threshold: 0.01,
+          rootMargin: '0px 0px -6% 0px'
         });
 
-        revealItems.forEach(item => observer.observe(item));
+        revealItems.forEach(item => revealObserver.observe(item));
+        document.documentElement.classList.add('reveal-ready');
       } else {
         revealItems.forEach(item => item.classList.add('is-visible'));
       }
